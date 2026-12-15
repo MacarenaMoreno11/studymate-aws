@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7fb"><title>StudyMate · tu entorno de estudio con IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{font-family:"DM Sans",sans-serif;color:#29283d;background:#f7f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--primary:#6965d9;--primary-dark:#5752c6;--lavender:#a59af4;--ink:#29283d;--muted:#89889a;--line:#ecebf3;--surface:#fff;--bg:#f7f7fb;--green:#35a77a;--shadow:0 8px 28px rgba(40,35,90,.045)}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{min-height:100vh;background:var(--bg);color:var(--ink)}.dark{--bg:#171725;--surface:#222235;--ink:#f2f1fa;--muted:#a4a2b6;--line:#353449;background:var(--bg)}.dark .panel,.dark .stat-card,.dark .sidebar,.dark .topbar,.dark .workspace-switch,.dark .profile-popover{background:#222235;border-color:#353449}.dark .nav-item{color:#b9b7c9}.dark .nav-item.active{background:#37345d;color:#c8c4ff}.dark .subject-info small,.dark .document-card p,.dark .panel p{color:#aaa8bc}
+.sidebar{width:254px;background:#fff;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:25px 16px 16px;z-index:20}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 27px;font:800 20px Manrope,sans-serif;letter-spacing:-.8px}.brand-mark{width:31px;height:31px;border-radius:10px;background:linear-gradient(145deg,#8279eb,#5d58c7);display:grid;place-items:center;color:white}.brand-dot{color:#8179e8}.sidebar-close{display:none;margin-left:auto}.workspace-switch{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;text-align:left;margin-bottom:27px;color:var(--ink)}.workspace-switch>span{flex:1;display:grid;gap:3px}.workspace-switch b,.user-profile b{font-size:11px}.workspace-switch small,.user-profile small{font-size:10px;color:var(--muted)}.workspace-avatar{width:29px;height:29px;border-radius:9px;background:#f0efff;color:var(--primary);display:grid;place-items:center;font-weight:700}.nav-scroll{overflow:auto;flex:1}.nav-group{margin-bottom:25px}.nav-label{font-size:9px;letter-spacing:1.25px;color:#aaa8b7;font-weight:700;padding:0 10px 10px}.nav-item{width:100%;display:flex;align-items:center;gap:12px;padding:10px 11px;border:0;border-radius:9px;background:transparent;color:#77768a;font-size:12px;text-align:left;margin:2px 0}.nav-item span:nth-child(2){flex:1}.nav-item:hover{background:#f8f7fd;color:var(--primary)}.nav-item.active{background:#f0efff;color:#625dce;font-weight:700}.nav-new{font-size:9px;padding:3px 6px;border-radius:5px;background:#eeedff;color:#7770db}.sidebar-bottom{padding-top:13px}.upgrade-card{border:1px solid #e9e6ff;background:linear-gradient(145deg,#f7f5ff,#fbfaff);border-radius:12px;padding:13px;margin-bottom:13px}.upgrade-icon{width:27px;height:27px;display:grid;place-items:center;background:#e9e6ff;color:#6c65d5;border-radius:8px;margin-bottom:9px}.upgrade-card b{font-size:11px}.upgrade-card p{font-size:10px;line-height:1.5;color:#89869d;margin:5px 0 10px}.upgrade-card button{border:0;background:transparent;color:#625dce;font-size:10px;font-weight:700;padding:0;display:flex;align-items:center;gap:5px}.user-profile{display:flex;align-items:center;gap:9px;width:100%;padding:11px 5px 0;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;color:var(--ink)}.user-profile span{flex:1;display:grid;gap:3px}.profile-avatar,.top-avatar{width:31px;height:31px;border-radius:50%;background:#e9e6ff;color:#645dcc;display:grid;place-items:center;font-size:12px;font-weight:700;border:0}
+.main{margin-left:254px;min-height:100vh;display:flex;flex-direction:column}.topbar{height:70px;background:rgba(255,255,255,.84);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}.breadcrumb{display:flex;align-items:center;gap:9px;color:#aaa8b7;font-size:11px}.breadcrumb b{color:var(--ink);font-weight:600}.top-actions{display:flex;align-items:center;gap:17px}.top-search,.materials-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;color:#9997a9}.top-search input,.materials-search input{border:0;outline:0;width:145px;font-size:11px;color:var(--ink);background:transparent}.top-search kbd{font-size:9px;border:1px solid var(--line);padding:2px 4px;border-radius:4px;color:#aaa}.icon-btn{border:0;background:transparent;color:#89889a;padding:6px;display:grid;place-items:center;border-radius:7px}.icon-btn:hover{background:#f1f0f9;color:var(--primary)}.notification-btn{position:relative}.notification-btn i{position:absolute;width:6px;height:6px;border-radius:50%;background:#e77a83;right:5px;top:4px;border:1px solid white}.mobile-menu{display:none}.content{width:min(100%,1440px);padding:34px 38px 24px;margin:0 auto;flex:1}.page-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.eyebrow{font-size:9px;letter-spacing:1.4px;font-weight:700;color:#9997aa;margin-bottom:9px}.page-header h1{font:800 27px Manrope,sans-serif;letter-spacing:-1.1px;margin:0;color:var(--ink)}.page-header p{font-size:12px;color:var(--muted);margin:7px 0 0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid transparent;transition:.18s}.btn-primary{background:var(--primary);color:white;box-shadow:0 4px 10px #6965d927}.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}.btn-secondary{background:#fff;border-color:var(--line);color:#656477}.btn-secondary:hover{border-color:#c9c5f6;color:var(--primary)}.btn-white{background:white;color:#625dca}.btn-white:hover{transform:translateY(-1px)}.btn.full{width:100%}.panel,.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.hero-banner{background:linear-gradient(112deg,#5e5acb 0%,#7770df 55%,#9a8ce8 100%);border-radius:16px;min-height:224px;padding:29px 34px;color:white;position:relative;overflow:hidden;display:flex;justify-content:space-between}.hero-copy{position:relative;z-index:2;max-width:410px}.hero-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;background:#ffffff20;color:#f1efff;font-size:8px;letter-spacing:1px;font-weight:700}.hero-copy h2{font:800 30px/1.15 Manrope,sans-serif;letter-spacing:-1.3px;margin:13px 0 8px}.hero-copy h2 em{font-style:normal;color:#d8d3ff}.hero-copy p{font-size:11px;color:#e4e2ff;max-width:310px;line-height:1.6;margin:0 0 16px}.hero-art{width:43%;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #ffffff30;border-radius:50%;width:235px;height:165px;transform:rotate(-24deg)}.orbit-two{width:285px;height:205px;transform:rotate(34deg)}.hero-glass-card{z-index:1;width:190px;background:#ffffffed;color:#33314e;border:1px solid #ffffff80;border-radius:13px;padding:14px;box-shadow:0 15px 35px #3c36a34a;transform:rotate(-4deg)}.mini-card-icon{width:31px;height:31px;border-radius:9px;background:#eeecff;color:#726bd9;display:grid;place-items:center;margin-bottom:10px}.hero-glass-card b{font:700 11px Manrope;display:block}.hero-glass-card>span{display:block;color:#88869b;font-size:9px;margin:5px 0}.mini-progress{height:5px;background:#eeedf4;border-radius:9px;overflow:hidden}.mini-progress i{display:block;width:48%;height:100%;background:#8279e8;border-radius:9px}.hero-glass-card small{font-size:8px;color:#88869b;display:block;margin-top:7px}.float-bubble{position:absolute;z-index:2;width:34px;height:34px;border-radius:11px;background:#ffffffeb;color:#746cda;display:grid;place-items:center;box-shadow:0 8px 18px #38329a3b}.bubble-one{top:22px;right:20px}.bubble-two{bottom:20px;left:10px;color:#43a984}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0}.stat-card{padding:15px 16px;display:grid;grid-template-columns:35px 1fr;column-gap:10px;align-items:center}.stat-icon{grid-row:span 3;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}.stat-icon.purple,.benefit-icon.purple{background:#f0efff;color:#726bd9}.stat-icon.blue{background:#edf4ff;color:#5e8dd8}.stat-icon.green,.benefit-icon.green{background:#eaf7f1;color:#3ba57b}.stat-icon.orange,.benefit-icon.orange{background:#fff4e8;color:#d9994c}.stat-card>span{font-size:10px;color:var(--muted)}.stat-card strong{font:800 21px Manrope;letter-spacing:-.7px;margin:2px 0}.stat-card small{font-size:9px;color:#a2a0b0}.dashboard-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-top:15px}.panel{padding:18px}.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.panel-heading h3,.side-panel h3,.flash-side h3{font:700 13px Manrope;margin:0;color:var(--ink)}.panel-heading p{font-size:10px;color:var(--muted);margin:5px 0 0}.text-btn{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--primary);font-size:10px;font-weight:700;padding:3px}.subject-list{margin-top:17px}.subject-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid #f0eff5}.subject-symbol{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;font-weight:700;flex-shrink:0}.subject-symbol.purple{background:#f0efff;color:#7770d9}.subject-symbol.green{background:#eaf7f1;color:#3ba57b}.subject-symbol.orange{background:#fff4e8;color:#d9994c}.subject-symbol.pink{background:#fff0f3;color:#d67b91}.subject-symbol.blue{background:#edf4ff;color:#5e8dd8}.subject-symbol.large{width:44px;height:44px;font-size:21px}.subject-info{flex:1;min-width:0}.subject-info b{font-size:11px;display:block}.subject-info small{font-size:9px;color:var(--muted);display:block;margin:3px 0 7px}.progress-track{height:5px;background:#f0eff5;border-radius:10px;overflow:hidden}.progress-track i{display:block;height:100%;border-radius:10px;background:#7770d9}.progress-track i.green{background:#4eaf88}.progress-track i.orange{background:#e5aa5d}.progress-track i.pink{background:#d77b94}.progress-track i.blue{background:#6598dc}.subject-percent{text-align:right;min-width:94px}.subject-percent b{font-size:11px}.subject-percent small{display:block;font-size:8px;color:#aaa8b7;margin-top:4px}.recommendation-panel{background:linear-gradient(155deg,#fff 55%,#faf9ff)}.sparkle-badge{width:29px;height:29px;border-radius:9px;background:#f0efff;color:#756ed9;display:grid;place-items:center}.recommendation-content{padding:14px 4px 0}.rec-icon{width:40px;height:40px;border-radius:12px;background:#f0efff;color:#716bd8;display:grid;place-items:center;margin-bottom:12px}.rec-tag{font-size:8px;font-weight:700;letter-spacing:1px;color:#8b84dc}.recommendation-content h4{font:800 16px Manrope;margin:6px 0}.recommendation-content p{font-size:10px;line-height:1.6;color:var(--muted);max-width:290px}.rec-meta{display:flex;gap:14px;color:#9290a2;font-size:9px;margin:13px 0}.rec-meta span{display:flex;align-items:center;gap:5px}.lower-grid{grid-template-columns:1fr 1fr}.chart-total{font:800 15px Manrope}.chart-total small{font:400 9px "DM Sans";color:var(--muted)}.chart-wrap{height:175px;margin-top:14px}.task-list{margin-top:14px}.task-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #f0eff5;cursor:pointer}.task-item input{position:absolute;opacity:0}.custom-check{width:17px;height:17px;border:1px solid #d9d7e6;border-radius:5px;display:grid;place-items:center;color:transparent}.task-item input:checked+.custom-check{background:#7770d9;border-color:#7770d9;color:white}.task-copy{flex:1;display:grid;gap:4px}.task-copy b{font-size:10px;font-weight:600}.task-copy small{font-size:9px;color:var(--muted)}.task-item.completed .task-copy b{text-decoration:line-through;color:#aaa8b7}
+.app-footer{display:flex;justify-content:space-between;padding:15px 38px 19px;color:#aaa8b7;font-size:9px}.status-dot{display:inline-block;width:6px;height:6px;background:#4bb68b;border-radius:50%;margin-right:5px}.footer-sep{margin:0 7px}
+.materials-toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px}.filter-tabs{display:flex;gap:4px;flex-wrap:wrap}.filter-tabs button{border:0;background:transparent;padding:8px 10px;border-radius:7px;color:#9290a2;font-size:10px}.filter-tabs button.selected{background:#efeeff;color:#6862d0;font-weight:700}.materials-search{min-width:210px}.materials-search input{width:100%}.document-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.document-card{padding:16px;min-width:0}.doc-card-top{display:flex;justify-content:space-between;align-items:center}.file-icon{width:36px;height:39px;border-radius:9px;display:grid;place-items:center}.file-icon.rose{background:#fff0f1;color:#d8757d}.file-icon.blue{background:#edf4ff;color:#6393dc}.file-icon.violet{background:#f0efff;color:#7770d9}.file-icon.green{background:#eaf7f1;color:#42a780}.document-card h3{font:700 11px Manrope;margin:15px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.document-card p{font-size:9px;color:var(--muted);margin:0 0 17px}.document-card p span{margin:0 4px}.doc-card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0eff5;padding-top:11px;font-size:8px;color:#aaa8b7;gap:6px}.doc-status{display:flex;align-items:center;gap:4px;white-space:nowrap}.doc-status i{width:5px;height:5px;border-radius:50%;background:#e3ac5d}.doc-status.ready i{background:#43aa80}.doc-open{border:0;background:transparent;color:#706ad5;font-size:9px;font-weight:700;padding:13px 0 0;display:flex;align-items:center;gap:5px}.upload-card{border:1px dashed #d8d5ed;border-radius:13px;background:#fbfaff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:175px;color:#7770d9;gap:8px}.upload-card:hover{background:#f4f2ff;border-color:#aaa4e8}.upload-card-icon{width:42px;height:42px;border-radius:12px;background:#efedff;display:grid;place-items:center}.upload-card b{font-size:11px}.upload-card span{font-size:9px;color:#aaa8b7}.tip-banner{display:flex;gap:10px;align-items:center;background:#f0efff;border:1px solid #e6e3ff;color:#7770d9;border-radius:9px;padding:12px 14px;margin-top:17px;font-size:10px}.tip-banner span{color:#77758c}.tip-banner b{color:#625dc9}
+.modal-backdrop{position:fixed;inset:0;background:#211e3b77;z-index:50;display:grid;place-items:center;padding:18px}.modal{width:min(100%,490px);background:white;border-radius:16px;padding:22px;box-shadow:0 25px 80px #17152d40;color:#29283d}.modal-head{display:flex;justify-content:space-between}.modal-head h3{font:800 17px Manrope;margin:0}.modal-head p{font-size:10px;color:#9997a9;margin:5px 0 18px}.drop-zone{border:1px dashed #c9c5ec;background:#faf9ff;border-radius:12px;min-height:185px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;color:#393750}.drop-zone.dragging{background:#f0efff;border-color:#7770d9}.drop-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop-icon{width:43px;height:43px;border-radius:13px;background:#efedff;color:#716bd8;display:grid;place-items:center}.drop-zone b{font-size:12px}.drop-zone span{font-size:10px;color:#88869a}.drop-zone small{font-size:9px;color:#aaa8b7}.selected-files{margin-top:12px;display:grid;gap:7px}.selected-files>div{display:flex;align-items:center;gap:8px;padding:8px;background:#f8f7fc;border-radius:7px;font-size:10px}.selected-files span{flex:1;overflow:hidden;text-overflow:ellipsis}.selected-files small{color:#999}.selected-files button{border:0;background:transparent;color:#999}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.tutor-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:15px}.tutor-chat{padding:0;display:flex;flex-direction:column;min-height:610px}.chat-top{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}.tutor-avatar{width:34px;height:34px;border-radius:11px;background:#efedff;color:#716bd8;display:grid;place-items:center}.chat-top>div:nth-child(2){flex:1;display:grid;gap:4px}.chat-top b{font-size:11px}.chat-top small{font-size:9px;color:#999}.chat-context{display:flex;align-items:center;gap:9px;padding:10px 18px;background:#fbfaff;border-bottom:1px solid var(--line);font-size:9px;color:#8e8c9f}.chat-context span{display:flex;align-items:center;gap:5px}.chat-context select{border:0;background:transparent;color:#5e5b79;font-size:9px;outline:0}.context-divider{height:15px;border-left:1px solid var(--line)}.chat-messages{padding:19px;flex:1;display:flex;flex-direction:column;gap:20px;max-height:390px;overflow:auto}.message{display:flex;gap:10px;max-width:95%}.message.user{align-self:flex-end;flex-direction:row-reverse}.message-avatar{width:27px;height:27px;flex-shrink:0;border-radius:9px;background:#efedff;color:#716bd8;display:grid;place-items:center;font-size:10px;font-weight:700}.message.user .message-avatar{background:#eaf3ff;color:#5d8bd0}.message-body{min-width:0}.message-name{font-size:9px;color:#9b99a9;font-weight:700;margin:2px 0 6px}.message-body p{font-size:11px;line-height:1.7;color:#5f5d71;margin:0;background:#f8f7fc;padding:11px 13px;border-radius:3px 10px 10px 10px}.message.user .message-body p{background:#efeeff;color:#5752b5;border-radius:10px 3px 10px 10px}.source-list{margin-top:8px;padding:9px;border:1px solid #eae8f6;border-radius:8px;display:grid;gap:6px}.source-list>span{font-size:8px;color:#9290a2;font-weight:700}.source-list small{display:flex;align-items:center;gap:5px;color:#716bd8;font-size:8px}.quick-prompts{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 12px}.quick-prompts button{border:1px solid #e8e6f2;background:#fff;color:#7770d9;border-radius:20px;padding:7px 10px;font-size:9px}.chat-input{margin:0 18px 9px;border:1px solid #e6e4f0;border-radius:10px;display:flex;padding:5px;box-shadow:0 3px 12px #29234a08}.chat-input input{border:0;outline:0;flex:1;padding:8px;font-size:10px;background:transparent;color:var(--ink)}.chat-input button{border:0;background:#716bd8;color:#fff;width:33px;height:33px;border-radius:8px;display:grid;place-items:center}.chat-disclaimer{text-align:center;font-size:8px;color:#aaa8b7;padding:0 10px 12px;display:flex;justify-content:center;align-items:center;gap:5px}.tutor-side{display:grid;align-content:start;gap:14px}.side-panel{padding:16px}.context-doc{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #f0eff5}.context-doc>div:nth-child(2){flex:1;min-width:0}.context-doc b{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.context-doc small{display:block;color:#aaa8b7;font-size:8px;margin-top:4px}.green-text{color:#42a780}.side-panel>.text-btn{margin-top:12px}.tutor-tips h3{margin:10px 0}.tutor-tips button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #f0eff5;background:transparent;padding:10px 0;font-size:9px;color:#77758a;line-height:1.5}.typing{display:flex;gap:4px;padding:12px}.typing i{width:6px;height:6px;background:#aaa4e7;border-radius:50%}
+.flash-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:17px;max-width:1000px;margin:auto}.flash-main{min-width:0}.flash-meta{display:flex;justify-content:space-between;font-size:10px;color:#9997a9;margin:5px 0 13px}.subject-tag{font-size:8px;letter-spacing:.7px;color:#7770d9;background:#f0efff;border-radius:5px;padding:6px 8px;font-weight:700}.flashcard{width:100%;min-height:310px;border:1px solid #e9e6f7;border-radius:17px;background:linear-gradient(145deg,#fff,#faf9ff);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;box-shadow:0 14px 35px #4e47990a;color:#33314d;transition:.25s}.flashcard.flipped{background:linear-gradient(145deg,#f5f3ff,#fff)}.flash-card-label{font-size:9px;letter-spacing:1.3px;font-weight:700;color:#8982df;margin-bottom:20px}.flash-card-text{font:700 20px/1.5 Manrope;max-width:540px}.flip-hint{display:flex;align-items:center;gap:6px;color:#aaa8b7;font-size:9px;margin-top:32px}.flash-controls{display:flex;justify-content:space-between;margin:14px 0}.difficulty-row{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.difficulty-row>span{font-size:9px;color:#9997a9}.difficulty-row>div{display:flex;gap:5px}.difficulty-row button{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 10px;font-size:9px;color:#777}.difficulty-row button:hover{border-color:#a7a0ec;color:#6e67d3}.flash-side{align-self:start}.flash-side h3{margin-bottom:17px}.flash-stat{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #f0eff5;font-size:10px;color:#8d8b9d}.flash-stat b{color:var(--ink)}.divider{height:1px;background:var(--line);margin:15px 0}.flash-side h4{font-size:10px;margin:0 0 7px}.flash-side p{font-size:9px;color:#9290a2;line-height:1.6}.spaced-pill{display:inline-flex;gap:6px;align-items:center;background:#f0efff;color:#716bd8;border-radius:6px;padding:7px 9px;font-size:9px;margin-top:5px}
+.exam-start-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;max-width:1000px}.exam-config{padding:22px}.exam-illustration{height:90px;border-radius:11px;background:linear-gradient(110deg,#f1efff,#f9f7ff);display:grid;place-items:center;position:relative;color:#716bd8}.exam-illustration>div{width:47px;height:47px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 5px 15px #6b63cc20}.exam-illustration>svg{position:absolute;right:30%;top:20px;color:#a39ced}.exam-config h2{font:800 18px Manrope;margin:18px 0 6px}.exam-config>p{font-size:10px;color:#9290a2;line-height:1.6;margin:0 0 18px}.exam-config label{display:grid;gap:6px;font-size:9px;color:#77758a;margin:12px 0}.exam-config select{border:1px solid var(--line);border-radius:7px;padding:10px;background:white;color:#56546b;font-size:10px;outline:0}.exam-config .btn{margin-top:10px}.exam-benefits{display:grid;gap:12px}.exam-benefits .panel{padding:17px}.benefit-icon{width:33px;height:33px;border-radius:9px;display:grid;place-items:center}.exam-benefits h3{font:700 12px Manrope;margin:12px 0 5px}.exam-benefits p{font-size:9px;color:#9290a2;line-height:1.6;margin:0}.exam-shell{max-width:750px;margin:auto;padding:25px}.exam-progress{display:flex;justify-content:space-between;font-size:9px;color:#9997a9;font-weight:700;margin-bottom:10px}.exam-shell>.progress-track{height:5px}.question-block{max-width:540px;margin:42px auto 20px}.question-type{font-size:8px;letter-spacing:1px;color:#7770d9;font-weight:700}.question-block h2{font:800 22px/1.4 Manrope;margin:12px 0 6px}.question-block>p{font-size:10px;color:#9997a9}.answer-options{display:grid;gap:9px;margin:25px 0}.answer-options button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:9px;background:white;padding:13px;font-size:10px;color:#656377}.answer-options button.chosen{border-color:#8981e2;background:#f7f6ff;color:#625bc9}.answer-options button span{width:24px;height:24px;border-radius:7px;background:#f4f3f9;display:grid;place-items:center;font-weight:700;font-size:9px}.exam-submit{float:right}.result-card{max-width:570px;margin:20px auto;padding:35px;text-align:center}.result-ring{width:120px;height:120px;border-radius:50%;border:9px solid #e8e6ff;margin:0 auto 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#716bd8}.result-ring strong{font:800 25px Manrope}.result-ring span{font-size:9px;color:#999}.result-card h2{font:800 19px Manrope}.result-card p{font-size:10px;color:#9997a9;line-height:1.6}.result-actions{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.planner-layout{display:grid;grid-template-columns:1.4fr .7fr;gap:16px}.calendar-panel{padding:20px}.calendar-controls{display:flex;gap:3px}.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:25px 0}.week-day{display:flex;flex-direction:column;align-items:center;gap:8px;color:#aaa8b7;font-size:8px}.week-day b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#696779;font-size:11px}.week-day.today b{background:#716bd8;color:white;box-shadow:0 5px 12px #716bd844}.week-day i{width:4px;height:4px;background:#8d85e5;border-radius:50%}.hidden-dot{opacity:0}.section-title{font:700 12px Manrope;margin:0 0 12px}.planner-task{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #f0eff5}.planner-time{font-size:9px;color:#9997a9;width:42px}.planner-task-body{flex:1;display:grid;gap:5px}.planner-task-body b{font-size:10px}.planner-task-body small{font-size:9px;color:#9997a9}.mini-toggle input{display:none}.mini-toggle span{width:30px;height:17px;border-radius:20px;background:#e7e5ef;display:block;position:relative}.mini-toggle span:after{content:"";width:11px;height:11px;background:white;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}.mini-toggle input:checked+span{background:#716bd8}.mini-toggle input:checked+span:after{left:16px}.planner-insight{align-self:start;padding:19px}.planner-insight h3{font:700 13px Manrope;margin:13px 0}.planner-insight>strong{font:800 26px Manrope}.planner-insight>strong small{font:500 10px "DM Sans";color:#999}.planner-insight .progress-track{margin:12px 0}.planner-insight p{font-size:9px;color:#9290a2;line-height:1.7}.planner-insight h4{font-size:10px}.suggestion-box{display:flex;gap:8px;background:#f8f6ff;color:#716bd8;padding:11px;border-radius:8px;font-size:9px;line-height:1.6;margin:10px 0 15px}.knowledge-layout{display:grid;grid-template-columns:1fr 260px;gap:15px}.knowledge-canvas{min-height:480px;overflow:hidden}.map-toolbar{display:flex;justify-content:space-between}.concept-map{height:370px;position:relative;max-width:620px;margin:auto}.map-node{position:absolute;z-index:2;background:white;border:1px solid #e9e6f5;box-shadow:0 8px 20px #38316b0d;border-radius:11px;padding:12px 14px;min-width:135px;display:flex;flex-direction:column;gap:5px}.map-node b{font:700 10px Manrope}.map-node small{font-size:8px;color:#9997a9}.map-node.central{top:38%;left:38%;background:#716bd8;color:white;border:0;align-items:center;min-width:145px;padding:16px}.map-node.central small{color:#e5e2ff}.node-a{top:7%;left:8%}.node-b{top:7%;right:8%}.node-c{bottom:7%;left:8%}.node-d{bottom:7%;right:8%}.node-status{font-size:7px;font-weight:700}.node-status.good{color:#3ba57b}.node-status.needs{color:#d9994c}.node-status.progress{color:#7770d9}.map-line{position:absolute;height:1px;background:#c9c5e9;transform-origin:left}.line-a{width:170px;top:35%;left:26%;transform:rotate(25deg)}.line-b{width:160px;top:35%;left:58%;transform:rotate(155deg)}.line-c{width:160px;top:65%;left:26%;transform:rotate(-25deg)}.map-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:8px;color:#9997a9;border-top:1px solid var(--line);padding-top:13px}.map-legend span{display:flex;align-items:center;gap:5px}.map-legend i,.pie-legend i{width:7px;height:7px;border-radius:50%}.legend-green{background:#52ad87}.legend-orange{background:#e7ad60}.legend-purple{background:#8b83e6}.map-side{align-self:start}.map-side h3{font:700 13px Manrope}.map-side p{font-size:9px;color:#9997a9;line-height:1.6}.map-concept-row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #f0eff5;font-size:9px}.map-concept-row b{color:#716bd8}
+.notes-layout{display:grid;grid-template-columns:245px 1fr;gap:15px;min-height:480px}.notes-list{padding:12px}.notes-search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:8px;color:#aaa}.notes-search input{border:0;outline:0;width:100%;font-size:9px;background:transparent;color:var(--ink)}.note-list-item{display:flex;gap:9px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:12px 7px;border-radius:8px;margin-top:5px}.note-list-item.selected{background:#f5f4ff}.note-color{width:5px;height:31px;border-radius:4px}.purple-bg{background:#827ae2}.blue-bg{background:#6d9ddd}.orange-bg{background:#e8ad62}.note-list-item span:nth-child(2){display:grid;gap:5px}.note-list-item b{font-size:9px}.note-list-item small{font-size:8px;color:#aaa8b7}.note-editor{display:flex;flex-direction:column;padding:17px}.note-editor-top{display:flex;justify-content:space-between}.note-editor-top>div{display:flex}.note-title{font:800 20px Manrope;border:0;outline:0;color:var(--ink);margin:24px 0 15px;background:transparent}.editor-toolbar{display:flex;align-items:center;gap:17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;color:#77758a;font-size:11px}.editor-toolbar span{flex:1}.editor-toolbar button{display:flex;align-items:center;gap:5px;border:0;background:#f0efff;color:#716bd8;border-radius:6px;padding:7px 9px;font-size:9px}.note-editor textarea{flex:1;min-height:260px;border:0;outline:0;resize:vertical;padding:18px 0;font:12px/1.9 "DM Sans";color:#666477;background:transparent}.note-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px;font-size:8px;color:#aaa8b7}
+.analytics-stats{margin-top:0}.analytics-grid{grid-template-columns:1fr 1fr}.pie-wrap{height:170px;position:relative}.pie-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.pie-center b{font:800 22px Manrope}.pie-center small{font-size:8px;color:#999}.pie-legend{display:grid;gap:7px}.pie-legend span{display:flex;align-items:center;gap:7px;font-size:9px;color:#999}.pie-legend b{margin-left:auto;color:var(--ink)}.mastery-panel{margin-top:15px}.mastery-row{display:grid;grid-template-columns:130px 1fr 38px 95px;align-items:center;gap:13px;padding:12px 0;border-top:1px solid #f0eff5;font-size:9px}.mastery-row>b{text-align:right}.mastery-status{font-size:8px}.mastery-status.green{color:#3ba57b}.mastery-status.orange{color:#d9994c}.mastery-status.purple{color:#7770d9}
+.toast{position:fixed;z-index:80;bottom:25px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:12px 17px;background:#29283d;color:white;border-radius:9px;box-shadow:0 12px 35px #16152d40;font-size:10px;white-space:nowrap}.toast svg{color:#71d1a7}.profile-popover{position:fixed;z-index:40;right:28px;top:62px;width:220px;background:white;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 15px 40px #29234a20}.profile-pop-head{display:flex;gap:9px;align-items:center;padding:5px 3px 12px;border-bottom:1px solid var(--line)}.profile-pop-head>div:last-child{display:grid;gap:4px}.profile-pop-head b{font-size:10px}.profile-pop-head small{font-size:9px;color:#999}.profile-popover>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 5px;font-size:10px;color:#777}
+@media(max-width:1100px){.sidebar{width:225px}.main{margin-left:225px}.content{padding:28px 25px}.topbar{padding:0 25px}.stat-grid{grid-template-columns:repeat(2,1fr)}.document-grid{grid-template-columns:repeat(2,1fr)}.hero-art{width:35%}.hero-glass-card{width:170px}.dashboard-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s;width:270px;box-shadow:10px 0 40px #24203c15}.sidebar.mobile-open{transform:translateX(0)}.sidebar-close,.mobile-menu{display:grid}.scrim{position:fixed;inset:0;background:#17152b66;z-index:15}.main{margin-left:0}.topbar{height:60px;padding:0 15px}.mobile-menu{margin-right:8px}.breadcrumb{margin-right:auto}.top-search{display:none}.top-actions{gap:9px}.content{padding:25px 16px}.page-header{align-items:flex-start;flex-direction:column}.page-header h1{font-size:24px}.page-header>.btn{align-self:stretch}.hero-banner{padding:24px 21px;min-height:220px}.hero-copy{max-width:100%}.hero-copy h2{font-size:27px}.hero-art{position:absolute;right:-65px;opacity:.45;width:230px;height:100%}.hero-copy p{max-width:250px}.stat-grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat-card{padding:12px;grid-template-columns:30px 1fr}.stat-icon{width:29px;height:29px}.stat-card strong{font-size:18px}.dashboard-grid,.lower-grid,.tutor-layout,.flash-layout,.exam-start-grid,.planner-layout,.knowledge-layout,.notes-layout,.analytics-grid{grid-template-columns:1fr}.document-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.document-card{padding:12px}.document-card h3{font-size:10px}.materials-toolbar{align-items:stretch;flex-direction:column}.filter-tabs{overflow:auto;flex-wrap:nowrap}.filter-tabs button{white-space:nowrap}.materials-search{min-width:0}.tutor-side{grid-template-columns:1fr 1fr}.tutor-chat{min-height:580px}.chat-context{flex-wrap:wrap}.flash-side{order:2}.flashcard{min-height:270px;padding:25px}.flash-card-text{font-size:17px}.difficulty-row{align-items:flex-start;flex-direction:column}.exam-benefits{grid-template-columns:1fr 1fr}.exam-benefits .panel:last-child{grid-column:span 2}.planner-insight{order:-1}.knowledge-canvas{padding:12px}.concept-map{transform:scale(.86);transform-origin:center center;margin:-15px -25px;height:350px}.map-legend{font-size:7px}.notes-layout{min-height:0}.notes-list{display:none}.note-editor{min-height:440px}.mastery-row{grid-template-columns:95px 1fr 32px}.mastery-status{display:none}.app-footer{padding:15px;gap:8px;font-size:8px}.app-footer span:last-child{text-align:right}.profile-popover{right:12px;top:56px}}
+@media(max-width:420px){.document-grid{grid-template-columns:1fr}.document-card{padding:15px}.upload-card{min-height:145px}.tutor-side{grid-template-columns:1fr}.quick-prompts button{font-size:8px}.stat-card>span{font-size:9px}.hero-art{right:-110px}.mastery-row{grid-template-columns:85px 1fr 30px}.top-avatar{width:28px;height:28px}}
+
+.doc-workspace-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:15px}.reader-panel{padding:0;overflow:hidden;background:#f1f0f6}.reader-toolbar{height:53px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 15px}.reader-toolbar>div{display:flex}.pdf-page{background:white;max-width:570px;min-height:650px;margin:20px auto;padding:48px 55px;box-shadow:0 5px 22px #302a5010;color:#343249}.pdf-kicker{font-size:8px;letter-spacing:1.5px;color:#8179db;font-weight:700}.pdf-page h2{font:800 28px Manrope;margin:13px 0 5px}.pdf-lead{font-size:11px;color:#9a98a8}.pdf-rule{height:2px;background:#efedf7;margin:22px 0}.pdf-page h3{font:700 13px Manrope;margin:22px 0 8px}.pdf-page p{font-size:10px;line-height:1.9;color:#69677b}.pdf-page mark{background:#f1efff;color:#635bc8;padding:2px 3px;border-radius:3px}.pdf-callout{background:#f7f6ff;border-left:3px solid #827ae2;padding:10px 13px;margin:18px 0}.pdf-callout b{font-size:9px;color:#6962ce}.pdf-callout p{margin:5px 0 0}.pdf-page-number{text-align:center;color:#b2afbd;font-size:8px;margin-top:35px;letter-spacing:1px}.document-ai-panel{align-self:start}.chapter-select{display:grid;gap:7px;font-size:8px;letter-spacing:.8px;color:#9997a9;font-weight:700;margin:20px 0 10px}.chapter-select select{border:1px solid var(--line);background:white;border-radius:7px;padding:9px;font-size:9px;color:#656377}.ai-action-list button{width:100%;display:flex;align-items:center;gap:10px;border:0;border-top:1px solid #f0eff5;background:transparent;padding:12px 0;text-align:left;color:#7770d9}.ai-action-list button span{flex:1;display:grid;gap:4px}.ai-action-list button b{font-size:9px;color:#56546b}.ai-action-list button small{font-size:8px;color:#aaa8b7}.summary-box{background:#f8f7ff;border:1px solid #eeecfb;border-radius:9px;padding:12px;margin-top:14px}.summary-title{display:flex;align-items:center;justify-content:space-between;color:#716bd8;font-size:9px}.summary-title b{display:flex;align-items:center;gap:6px}.summary-title span{font-size:8px;color:#aaa}.summary-box p{font-size:9px;line-height:1.7;color:#77758a}.summary-box .text-btn{font-size:9px}.source-note{display:flex;gap:6px;color:#aaa8b7;font-size:8px;line-height:1.5;margin-top:12px}
+@media(max-width:760px){.doc-workspace-grid{grid-template-columns:1fr}.pdf-page{padding:35px 28px;min-height:560px;margin:12px}.document-ai-panel{order:-1}}
+
+/* ===== extras de StudyMate sobre el diseño base ===== */
+.top-actions{gap:10px}.pts-chip,.demo-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:7px 12px;font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}
+.pts-chip svg{color:var(--primary)}.demo-chip{background:#fff4dc;border-color:#f1d9a3;color:#8a5a00}
+.empty-note{color:var(--muted);font-size:12px;padding:14px 0;line-height:1.6}.muted{color:var(--muted);font-size:12px;line-height:1.6;margin:6px 0 12px}.small{font-size:11px}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-timer{display:inline-flex;align-items:center;gap:8px;background:#ffffff26;color:#fff;border-radius:12px;padding:8px 10px 8px 14px;font-size:12px}
+.hero-timer b{font-size:16px;font-variant-numeric:tabular-nums}.timer-btn{background:#fff;color:#5b56cf;border:0;border-radius:9px;padding:6px 11px;font-size:11px;font-weight:700}
+.chap{margin:0 0 6px;padding-bottom:8px}.pdf-list{margin:6px 0 10px;padding-left:20px;font-size:12px;color:#4b4a63;line-height:1.7}
+.chap-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.mini-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--primary);border-radius:8px;padding:6px 10px;font-size:10px;font-weight:600}.mini-btn.done{background:#e8f6f0;color:#2b8a63;border-color:#bfe6d4}
+.lvl{display:flex;gap:4px}.lvl button{border:0;background:var(--surface-soft,#f1f0fb);color:var(--muted);border-radius:7px;padding:4px 8px;font-size:9px;font-weight:600}.lvl button.on{background:var(--primary);color:#fff}
+.expl-text{white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--ink)}
+.answer-options button.right{border-color:#35a77a!important;background:#e8f6f0!important}.answer-options button.wrong{border-color:#dc747c!important;background:#fdecee!important}
+.exam-expl{margin:14px 0 4px;background:#f4f3fd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6}.exam-expl ul{margin:6px 0 0 18px}
+.exam-time{font-variant-numeric:tabular-nums}.check-label{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:12px}.check-label input{width:auto!important}
+.open-qs{max-width:820px;margin:18px auto 0;display:flex;flex-direction:column;gap:12px}.open-q h3{margin:8px 0 10px;font-size:15px}.open-ta,.cfg,.pop-input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:12px;background:#fff;color:var(--ink);margin-bottom:8px}.open-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hint-line{font-size:11px;color:var(--muted);margin-top:8px}.ex-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}.ex-q{margin:10px 0;font-size:13px;line-height:1.6}.tags{display:flex;gap:6px;flex-wrap:wrap}
+.donut{width:176px;height:176px;border-radius:50%;margin:auto;display:grid;place-items:center}.donut-hole{width:116px;height:116px;border-radius:50%;background:var(--surface)}
+.pie-wrap{position:relative;display:grid;place-items:center;height:190px}
+.hl-list{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}.hl-item{font-size:10px;line-height:1.5;color:#4b4a63;border-left:3px solid #ffd27a;padding:4px 8px;margin:6px 0;background:#fffaf0;border-radius:0 6px 6px 0}.hl-item small{display:block;color:var(--muted)}.hl-item em{display:block;font-style:normal;color:var(--primary)}
+.proc{margin-bottom:14px}.steps{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:12px;color:var(--muted)}.steps .on{color:var(--primary);font-weight:600}.steps .done{color:#35a77a}
+.emoji-row{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.emoji-row button{width:32px!important;height:32px;padding:0!important;text-align:center!important;border-radius:8px;background:#f1f0fb;font-size:17px}
+.tutor-avatar.talking{box-shadow:0 0 0 6px #6965d933;animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.1)}}
+.mic{background:#f1f0fb!important;color:var(--primary)!important}.top-avatar{font-size:17px}.chat-messages .mini-btn{margin-top:6px}
+.dark .mini-btn,.dark .open-ta,.dark .cfg,.dark .pop-input{background:#2b2a40;color:#f2f1fa}.dark .exam-expl{background:#2b2a40}.dark .pdf-list{color:#c9c8d8}.dark .hl-item{background:#2b2a40;color:#d6d5e6}
+.dark .pts-chip,.dark .top-search{background:#222235}.dark .emoji-row button{background:#2b2a40}.dark .modal{background:#222235;color:#f2f1fa}
+@media(max-width:760px){.pts-chip,.demo-chip{display:none}.top-search{display:none}}
+</style></head><body><div id="root"></div><script>
+"use strict";
+/* StudyMate - frontend. Sin librerías. Todo texto dinámico entra por textContent (seguro contra XSS). */
+let DEMO = location.protocol === "file:" || /[?&]demo/.test(location.search);
+let UID = "";
+try { UID = localStorage.getItem("sm_uid") || ""; } catch (e) {}
+if (!UID) {
+  UID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + String(Date.now());
+  try { localStorage.setItem("sm_uid", UID); } catch (e) {}
+}
+const $ = (s) => document.querySelector(s);
+function add(e, kids) { for (const c of kids.flat(9)) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); } }
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (props || {})) {
+    const v = props[k];
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style") e.style.cssText = v;
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  add(e, kids); return e;
+}
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => (t.style.display = "none"), 3800); }
+const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+const dow = (iso) => DIAS[new Date(iso + "T12:00:00").getDay()];
+const dnum = (iso) => Number(iso.slice(8, 10));
+const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const TODAY = iso(new Date());
+
+const S = { st: null, doc: null, tab: "res", view: "dash", chat: [], scope: "all", sel: TODAY, lvl: "simple", expl: null,
+  q: null, fc: null, ex: null, up: null, voice: false, pending: null, loading: false };
+
+/* ------------------------------------------------------------------ API */
+async function api(path, body) {
+  if (DEMO) return mock(path, body || {});
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-User": UID }, body: JSON.stringify(body || {}) });
+  let j = {};
+  try { j = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    const msg = j.error || "Error " + r.status;
+    if (/Bedrock/.test(msg) && !DEMO) { DEMO = true; S.fallback = true; try { toast("Bedrock de esta cuenta AWS está sin cupo: paso a mostrar datos de ejemplo."); } catch (e) {} return mock(path, body || {}); }
+    throw new Error(msg);
+  }
+  return j;
+}
+async function refresh() { S.st = await api("/api/state"); }
+
+/* ------------------------------------------------------------------ voz */
+function setTalk(on) { document.querySelectorAll(".orb").forEach((o) => o.classList.toggle("talk", on)); }
+let audioEl;
+async function speak(text) {
+  setTalk(true);
+  try {
+    if (DEMO) throw new Error("demo");
+    const r = await api("/api/speak", { text });
+    if (audioEl) audioEl.pause();
+    audioEl = new Audio("data:audio/mp3;base64," + r.audio);
+    audioEl.onended = () => setTalk(false);
+    await audioEl.play();
+  } catch (e) {
+    if ("speechSynthesis" in window) {
+      const u = new SpeechSynthesisUtterance(String(text).replace(/[*_`#]/g, ""));
+      u.lang = "es-AR"; u.onend = () => setTalk(false); u.onerror = () => setTalk(false);
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } else setTalk(false);
+  }
+}
+function listen(cb) {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { toast("Tu navegador no soporta dictado por voz: escribí tu pregunta."); return; }
+  const r = new R(); r.lang = "es-AR";
+  const orbs = document.querySelectorAll(".orb");
+  orbs.forEach((o) => o.classList.add("listen"));
+  r.onresult = (e) => cb(e.results[0][0].transcript);
+  r.onend = () => orbs.forEach((o) => o.classList.remove("listen"));
+  r.onerror = () => orbs.forEach((o) => o.classList.remove("listen"));
+  r.start();
+}
+
+/* ------------------------------------------------------------------ DEMO (datos de ejemplo) */
+const D = (() => {
+  const doc = {
+    id: "d1", titulo: "Punteros y vectores en C++", tema: "Programación I", archivo: "apuntes-unidad-6.pdf", via: "pdf",
+    capitulos: [
+      { titulo: "Memoria y direcciones", resumen: "Cada variable ocupa un lugar en la memoria y ese lugar tiene una dirección única. El operador & permite obtener la dirección de una variable.", puntos: ["La memoria se divide en celdas numeradas", "&x devuelve la dirección de x", "Las direcciones se muestran en hexadecimal"] },
+      { titulo: "Punteros: declaración y uso", resumen: "Un puntero es una variable que guarda la dirección de otra variable. Se declara con el tipo al que apunta seguido de un asterisco.", puntos: ["int *p; declara un puntero a entero", "p = &x; hace que p apunte a x", "Un puntero sin inicializar es peligroso"] },
+      { titulo: "El operador de indirección *", resumen: "El operador * aplicado a un puntero permite leer o modificar el valor al que apunta. Es la forma de acceder a la variable apuntada.", puntos: ["*p es el valor apuntado", "*p = 5; modifica la variable original", "No confundir * de declaración con * de indirección"] },
+      { titulo: "Vectores (arrays)", resumen: "Un vector es un conjunto de elementos del mismo tipo guardados en posiciones contiguas de memoria. Se accede a cada elemento con un índice que empieza en 0.", puntos: ["int v[5]; reserva 5 enteros", "El primer elemento es v[0]", "El último es v[tamaño-1]"] },
+      { titulo: "Recorrer un vector con for", resumen: "Para procesar todos los elementos se usa un ciclo for con el índice como contador, desde 0 hasta tamaño-1.", puntos: ["for(int i=0;i<tam;i++)", "Usar < y no <= evita salirse del vector", "Sirve para sumar, buscar y mostrar"] },
+      { titulo: "Vectores como parámetros", resumen: "Cuando se pasa un vector a una función, se pasa en realidad la dirección de su primer elemento, por eso la función puede modificarlo.", puntos: ["Se pasa también el tamaño", "Los cambios se ven fuera de la función", "No se copia todo el vector"] },
+    ],
+    conceptos: [
+      { nombre: "Dirección de memoria", definicion: "Número que identifica la ubicación de una variable." },
+      { nombre: "Puntero", definicion: "Variable que guarda la dirección de otra variable." },
+      { nombre: "Operador &", definicion: "Devuelve la dirección de memoria de una variable." },
+      { nombre: "Operador *", definicion: "Accede al valor guardado en la dirección a la que apunta un puntero." },
+      { nombre: "Vector", definicion: "Conjunto de elementos del mismo tipo en posiciones contiguas." },
+      { nombre: "Índice", definicion: "Posición de un elemento dentro del vector; empieza en 0." },
+      { nombre: "Recorrido con for", definicion: "Ciclo que visita cada posición del vector." },
+      { nombre: "Vector como parámetro", definicion: "Se pasa la dirección del primer elemento, no una copia." },
+    ],
+    flashcards: [
+      { frente: "¿Qué guarda un puntero?", dorso: "La dirección de memoria de otra variable.", concepto: "Puntero" },
+      { frente: "¿Qué devuelve el operador &?", dorso: "La dirección de memoria de la variable.", concepto: "Operador &" },
+      { frente: "¿Para qué sirve *p?", dorso: "Para leer o modificar el valor al que apunta p.", concepto: "Operador *" },
+      { frente: "¿Con qué índice empieza un vector?", dorso: "Con el 0.", concepto: "Índice" },
+      { frente: "¿Hasta qué posición se recorre un vector de tamaño n?", dorso: "Hasta n-1.", concepto: "Recorrido con for" },
+      { frente: "¿Qué se pasa a una función cuando le enviás un vector?", dorso: "La dirección de su primer elemento.", concepto: "Vector como parámetro" },
+    ],
+    preguntas: [
+      { pregunta: "¿Qué hace la instrucción int *p = &x; ?", opciones: ["Crea una copia de x", "Hace que p guarde la dirección de x", "Multiplica p por x", "Borra la variable x"], correcta: 1, explicacion: "&x obtiene la dirección de x y p, que es un puntero a entero, la guarda. Las otras opciones describen operaciones que no existen.", concepto: "Puntero", dificultad: "facil" },
+      { pregunta: "Si p apunta a x, ¿qué hace *p = 10; ?", opciones: ["Cambia la dirección de p", "Cambia el valor de x a 10", "Declara un nuevo puntero", "Genera un error de compilación"], correcta: 1, explicacion: "El operador * accede a la variable apuntada: modificar *p modifica x.", concepto: "Operador *", dificultad: "media" },
+      { pregunta: "En un vector de 5 elementos, ¿cuál es el último índice válido?", opciones: ["5", "6", "4", "0"], correcta: 2, explicacion: "Los índices van de 0 a tamaño-1, o sea de 0 a 4.", concepto: "Índice", dificultad: "facil" },
+      { pregunta: "¿Por qué un for(i=0;i<=n;i++) sobre un vector de tamaño n es incorrecto?", opciones: ["Porque es muy lento", "Porque accede a la posición n, que no existe", "Porque i no puede ser 0", "Porque no suma nada"], correcta: 1, explicacion: "Con <= el ciclo llega a i=n, fuera del vector. Hay que usar <.", concepto: "Recorrido con for", dificultad: "media" },
+      { pregunta: "Si una función modifica un vector recibido como parámetro, ¿qué ocurre afuera?", opciones: ["No cambia nada", "El vector queda modificado", "El programa se cierra", "Se crea otro vector"], correcta: 1, explicacion: "Se pasa la dirección del primer elemento, no una copia: los cambios se ven afuera.", concepto: "Vector como parámetro", dificultad: "dificil" },
+    ],
+    abiertas: [{ pregunta: "Explicá con tus palabras la diferencia entre p y *p.", respuesta_modelo: "p es el puntero y guarda una dirección; *p es el valor guardado en esa dirección.", concepto: "Puntero" }],
+  };
+  const M = { "Puntero": { ok: 1, no: 3 }, "Operador *": { ok: 0, no: 2 }, "Vector": { ok: 4, no: 0 }, "Índice": { ok: 3, no: 0 }, "Recorrido con for": { ok: 2, no: 1 }, "Operador &": { ok: 2, no: 0 } };
+  const plus = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+  const week = [45, 70, 100, 30, 60, 110, 89].map((m, i) => [plus(i - 6), m]);
+  return { doc, M, plus, week, points: 836, lessons: [], profile: { name: "Maca", emoji: "🥳", exam_name: "Final de Programación I", exam_date: plus(3), daily_minutes: "90", level: "Universitario" } };
+})();
+function estadoOf(m) { if (!m) return ["pendiente", null]; const t = m.ok + m.no, sc = t ? m.ok / t : 0; if (t >= 2 && sc >= 0.8) return ["dominado", sc]; if (sc < 0.5) return ["debil", sc]; return ["progreso", sc]; }
+function mockState() {
+  const conceptos = D.doc.conceptos.map((c) => { const [e, s] = estadoOf(D.M[c.nombre]); return { doc: "d1", doc_title: D.doc.titulo, nombre: c.nombre, definicion: c.definicion, estado: e, score: s }; });
+  const ord = { debil: 0, pendiente: 1, progreso: 2, dominado: 3 };
+  const q = conceptos.slice().sort((a, b) => ord[a.estado] - ord[b.estado]);
+  const plan = []; let k = 0;
+  for (let d = 0; d < 4; d++) for (const hr of ["18:00", "20:00"]) {
+    const c = q[k++ % q.length], day = D.plus(d);
+    if (d === 3 && hr === "20:00") plan.push({ fecha: day, hora: hr, min: 90, tipo: "simulacro", titulo: "Simulacro: " + D.profile.exam_name, doc: "d1" });
+    else plan.push({ fecha: day, hora: hr, min: 45, tipo: c.estado === "debil" ? "refuerzo" : "repaso", titulo: (c.estado === "debil" ? "Refuerzo: " : "Repaso: ") + c.nombre, doc: "d1" });
+  }
+  const docs = [
+    { id: "d1", titulo: D.doc.titulo, tema: "Programación I", capitulos: 6, lecciones_hechas: 4, hechas: [0, 1, 2, 3].concat(D.lessons), conceptos: 8, dominados: conceptos.filter((c) => c.estado === "dominado").length, archivo: "apuntes-unidad-6.pdf" },
+    { id: "d2", titulo: "Estructuras de control", tema: "Programación I", capitulos: 5, lecciones_hechas: 5, hechas: [0, 1, 2, 3, 4], conceptos: 7, dominados: 5, archivo: "guia-condicionales.docx" },
+    { id: "d3", titulo: "Funciones y recursión", tema: "Programación I", capitulos: 4, lecciones_hechas: 1, hechas: [0], conceptos: 6, dominados: 1, archivo: "funciones.pdf" },
+  ];
+  const pts = D.points;
+  return { profile: D.profile, docs, conceptos, plan, recomendacion: "Reforzá «Operador *»: es el concepto que más te cuesta. Hacé los ejercicios de refuerzo.",
+    stats: { points: pts, nivel: pts < 1500 ? "Constante" : "Experta", meta: 1500, horas_semana: Math.round(D.week.reduce((a, b) => a + b[1], 0) / 6) / 10, semana: D.week, racha: 6, lecciones_hechas: 62 + D.lessons.length, lecciones_total: 105, ok: 31, no: 14 } };
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function mock(path, b) {
+  await wait(path === "/api/upload" ? 2600 : path === "/api/state" ? 0 : 450);
+  switch (path) {
+    case "/api/state": return mockState();
+    case "/api/doc": { const d = JSON.parse(JSON.stringify(D.doc)); const s = mockState().docs.find((x) => x.id === b.doc); if (s) d.titulo = s.titulo; return { doc: d }; }
+    case "/api/upload": return { doc: D.doc, costo_usd: 0.0021 };
+    case "/api/profile": Object.assign(D.profile, b); return { ok: true, profile: D.profile };
+    case "/api/delete": return { ok: true };
+    case "/api/explain": return { texto: {
+      simple: "Imaginá que cada variable es una casa y que cada casa tiene una dirección. Un puntero es como un papelito donde anotás la dirección de una casa: no es la casa, solo te dice dónde está. Con el operador * “vas” a esa casa y mirás o cambiás lo que hay adentro; con & preguntás cuál es la dirección de una casa.",
+      intermedio: "Un puntero es una variable cuyo contenido es una dirección de memoria. Se declara con el tipo apuntado y un asterisco (int *p). Con p = &x guardás la dirección de x, y con *p leés o modificás el valor de x. Por eso, cambiar *p cambia x. Un puntero sin inicializar apunta a cualquier lado y puede romper el programa.",
+      avanzado: "Un puntero almacena una dirección y su tipo determina cómo se interpreta la memoria a la que apunta y cuánto avanza la aritmética de punteros. En C++ los vectores decaen a puntero al primer elemento al pasarse a una función, lo que explica que las modificaciones sean visibles afuera y que sea necesario pasar el tamaño por separado. Los punteros no inicializados o colgantes provocan comportamiento indefinido." }[b.level] || "", cache: false };
+    case "/api/chat": { const m = b.message || "", F = ["Punteros y vectores en C++"]; const R = (t) => ({ respuesta: t, fuentes: F });
+      if (/resum|import|clave|concept/i.test(m)) return R("Lo más importante de tus apuntes: (1) cada variable ocupa una dirección de memoria y & la obtiene; (2) un puntero guarda esa dirección y se declara con * (int *p = &x); (3) *p accede al valor apuntado; (4) un vector es una serie de celdas consecutivas y el nombre del vector es la dirección de la primera.");
+      if (/ejemplo|dif[ií]cil/i.test(m)) return R("Ejemplo: int x = 4; int *p = &x; *p = 20; Ahora x vale 20, porque p guarda la dirección de x y *p es la variable apuntada.");
+      if (/repasar|deber[ií]a/i.test(m)) return R("Te conviene repasar «Operador *» y «Puntero»: son los conceptos donde más fallaste. Probá la sección Refuerzo inteligente.");
+      if (/pregunta|pr[aá]ctica|ejercicio/i.test(m)) return R("Pregunta de práctica: si int x = 4; int *p = &x; ¿qué valor devuelve *p y por qué?");
+      if (/puntero|operador|direcci/i.test(m)) return R("Según tus apuntes, un puntero es una variable que guarda la dirección de otra variable. Se declara con un asterisco (int *p) y se le asigna una dirección con el operador & (p = &x).");
+      return { respuesta: "No encontré eso en tus apuntes. Podés subir el material donde aparece y te respondo con eso.", fuentes: [] }; }
+    case "/api/quiz": return { preguntas: D.doc.preguntas.slice(0, b.n || 5), abiertas: D.doc.abiertas };
+    case "/api/answer": { const m = D.M[b.concepto] || (D.M[b.concepto] = { ok: 0, no: 0 }); m[b.ok ? "ok" : "no"]++; if (b.ok) D.points += 10; const [e, s] = estadoOf(m); return { estado: e, score: s }; }
+    case "/api/grade": { const m = D.M[b.concepto] || (D.M[b.concepto] = { ok: 0, no: 0 }); m.ok++; D.points += 10; return { puntaje: 8, correcta: true, feedback: "Bien: entendiste que p guarda una dirección. Te faltó aclarar que *p es el valor guardado en esa dirección.", falto: ["Mencionar que *p accede al valor apuntado"] }; }
+    case "/api/reinforce": return { debiles: [{ concepto: "Operador *", estado: "debil", score: 0 }, { concepto: "Puntero", estado: "debil", score: 0.25 }, { concepto: "Recorrido con for", estado: "progreso", score: 0.66 }], ejercicios: [
+      { concepto: "Operador *", nivel: 1, tipo: "reconocer", enunciado: "Si int x = 4; int *p = &x; ¿qué valor devuelve *p?", pista: "*p es el valor que está en la dirección que guarda p.", solucion: "Devuelve 4, el valor de x." },
+      { concepto: "Operador *", nivel: 2, tipo: "aplicar", enunciado: "Escribí el código para que, usando solo el puntero p, x pase a valer 20.", pista: "Usá *p a la izquierda de una asignación.", solucion: "*p = 20;  (como p apunta a x, x vale 20)." },
+      { concepto: "Operador *", nivel: 3, tipo: "explicar", enunciado: "Explicá con tus palabras por qué *p = 5 modifica x y p = 5 no compila.", pista: "Pensá en qué guarda p y qué es *p.", solucion: "p guarda una dirección, no un entero; *p es la variable apuntada, por eso sí se le puede asignar 5." },
+      { concepto: "Puntero", nivel: 1, tipo: "reconocer", enunciado: "¿Cuál de estas declara un puntero a entero: int p; int *p; int &p;?", pista: "Buscá el asterisco.", solucion: "int *p;" },
+      { concepto: "Puntero", nivel: 2, tipo: "aplicar", enunciado: "Dadas int a=3, b=7; hacé que un puntero apunte primero a a y después a b.", pista: "Reasigná el puntero con &.", solucion: "int *p = &a; p = &b;" },
+      { concepto: "Recorrido con for", nivel: 2, tipo: "aplicar", enunciado: "Escribí un for que sume los 5 elementos de v[5].", pista: "El índice va de 0 a 4.", solucion: "int s=0; for(int i=0;i<5;i++) s+=v[i];" } ] };
+    case "/api/lesson": D.lessons.push(b.idx); D.points += 25; return { ok: true };
+    case "/api/study": D.points += Math.round(b.minutes * 100 / 60); D.week[6][1] += b.minutes; return { puntos_ganados: Math.round(b.minutes * 100 / 60) };
+    default: throw new Error("No disponible en modo demo");
+  }
+}
+
+/* ------------------------------------------------------------------ helpers de UI */
+
+function go(v, doc) { S.view = v; if (doc) { S.doc = doc; S.tab = "res"; S.expl = null; S.q = null; S.fc = null; } draw(); window.scrollTo(0, 0); }
+async function guard(fn, el) {
+  try { return await fn(); } catch (e) { toast(e.message || "Algo salió mal"); if (el) { el.disabled = false; } return null; }
+}
+
+function fileToB64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(file); }); }
+function resizeImg(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.85).split(",")[1]); };
+    img.onerror = () => rej(new Error("No pude leer la imagen")); img.src = url;
+  });
+}
+async function doUpload(file) {
+  if (!file) return;
+  const name = file.name; let b64, filename = name;
+  try {
+    if (/^image\//.test(file.type)) { b64 = await resizeImg(file); filename = name.replace(/\.\w+$/, "") + ".jpg"; }
+    else { if (file.size > 4.2 * 1024 * 1024) { toast("El archivo supera 4 MB. Probá con uno más liviano o dividilo."); return; } b64 = await fileToB64(file); }
+    if (b64.length * 0.75 > 4.4 * 1024 * 1024) { toast("El archivo es demasiado grande (máx. 4 MB)."); return; }
+  } catch (e) { toast(e.message); return; }
+  S.up = { name, step: 0 }; draw();
+  const labs = ["Leyendo el documento…", "Extrayendo capítulos y conceptos…", "Armando flashcards y examen…"];
+  const iv = setInterval(() => { if (S.up && S.up.step < 2) { S.up.step++; draw(); } }, 7000);
+  try { const r = await api("/api/upload", { filename, data: b64 }); clearInterval(iv); S.up = null; await refresh(); toast("¡Listo! +20 puntos. Costo estimado: USD " + (r.costo_usd || 0).toFixed(4)); await openDoc(r.doc.id, "res", r.doc); }
+  catch (e) { clearInterval(iv); S.up = null; toast(e.message); draw(); }
+}
+async function openDoc(id, tab, full) {
+  const r = full ? { doc: full } : await guard(() => api("/api/doc", { doc: id })); if (!r) return;
+  S.doc = r.doc; S.doc.id = S.doc.id || id; S.tab = tab || "res"; S.expl = null; S.q = null; S.fc = null; S.view = "doc"; draw();
+}
+
+/* ------------------------------------------------------------------ DETALLE DE APUNTE */
+function exportDoc() {
+  const d = S.doc; let t = d.titulo + "\n\n";
+  (d.capitulos || []).forEach((c, i) => { t += (i + 1) + ". " + c.titulo + "\n" + c.resumen + "\n" + (c.puntos || []).map((p) => " - " + p).join("\n") + "\n\n"; });
+  t += "CONCEPTOS\n" + (d.conceptos || []).map((c) => " - " + c.nombre + ": " + c.definicion).join("\n");
+  const a = h("a", { href: URL.createObjectURL(new Blob([t], { type: "text/plain" })), download: "resumen-studymate.txt" }); document.body.append(a); a.click(); a.remove();
+}
+async function delDoc() { if (!confirm("¿Borrar este apunte y su progreso?")) return; const r = await guard(() => api("/api/delete", { doc: S.doc.id })); if (r) { await refresh(); go("docs"); } }
+async function sendChat() {
+  const q = S.pending; S.pending = null; if (!q) return;
+  S.chat.push({ r: "u", t: q }); S.loading = true; draw();
+  const hist = S.chat.slice(-9, -1).map((m) => ({ role: m.r === "u" ? "user" : "assistant", content: m.t }));
+  try { const r = await api("/api/chat", { doc: S.scope, message: q, history: hist }); S.chat.push({ r: "a", t: r.respuesta, f: r.fuentes }); if (S.voice) speak(r.respuesta); }
+  catch (e) { S.chat.push({ r: "a", t: "⚠️ " + e.message }); }
+  S.loading = false; draw();
+}
+/* ================= StudyMate · capa de vistas (diseño de la web de ChatGPT, backend real de AWS) ================= */
+const IC = {
+  dash: "M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z", subj: "M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z",
+  docs: "M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
+  chat: "M7.9 20A9 9 0 1 0 4 16.1L2 22z", fla: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12l8.6 3.9a2 2 0 0 0 1.65 0L21 12M2 17l8.6 3.9a2 2 0 0 0 1.65 0L21 17",
+  exam: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8", ref: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  plan: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", map: "M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18zM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18zM12 5v13",
+  notes: "M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20M10 2v8l3-3 3 3V2", ana: "M3 3v18h18M7 15l4-4 3 3 5-6",
+  cap: "M22 10 12 5 2 10l10 5zM6 12v5c3 3 9 3 12 0v-5", spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z",
+  search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3", bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0", clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2",
+  flame: "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.4 1-3a2.5 2.5 0 0 0 2.5 2.5z", star: "M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z",
+  target: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", up: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12",
+  arr: "M5 12h14M12 5l7 7-7 7", chk: "M20 6 9 17l-5-5", more: "M12 12h.01M19 12h.01M5 12h.01", plus: "M5 12h14M12 5v14", send: "M22 2 11 13M22 2l-7 20-4-9-9-4z", rot: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5",
+  chl: "m15 18-6-6 6-6", chr: "m9 18 6-6-6-6", x: "M18 6 6 18M6 6l12 12", cup: "M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2M12 12v9M16 16l-4-4-4 4", bulb: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4",
+  dl: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3", bm: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z", help: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01",
+  tro: "M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2-1.1.6-2 2-2 3.8M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z", ok: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9 12l2 2 4-4",
+  menu: "M4 6h16M4 12h16M4 18h16", mic: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3", vol: "M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14",
+  set: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  sl: "M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4", aur: "M7 17 17 7M7 7h10v10", file: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4",
+};
+const NS = "http://www.w3.org/2000/svg";
+function ico(k, sz) { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", sz || 18); s.setAttribute("height", sz || 18); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "1.9"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); const p = document.createElementNS(NS, "path"); p.setAttribute("d", IC[k] || IC.dash); s.append(p); return s; }
+function sv(tag, attrs, ...kids) { const e = document.createElementNS(NS, tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); kids.forEach((c) => c != null && e.append(c.nodeType ? c : document.createTextNode(String(c)))); return e; }
+
+/* ---------- helpers ---------- */
+const card = (cls, ...k) => { let p = {}; if (k[0] && typeof k[0] === "object" && !k[0].nodeType && !Array.isArray(k[0])) p = k.shift(); p.class = "panel " + (cls || ""); return h("div", p, ...k); };
+const btn = (txt, fn, cls) => h("button", { class: "btn " + (cls || ""), onclick: fn }, txt);
+const bt = (cls, label, icon, fn, extra) => h("button", Object.assign({ class: "btn " + cls, onclick: fn }, extra || {}), icon && icon[0] === "l" ? ico(icon.slice(1), 15) : null, label, icon && icon[0] === "r" ? ico(icon.slice(1), 15) : null);
+const COL = ["purple", "green", "orange", "pink"], FCOL = ["rose", "blue", "violet", "green"];
+const TONE = { dominado: ["green", "Fuerte"], progreso: ["purple", "En desarrollo"], debil: ["orange", "A practicar"], pendiente: ["purple", "Pendiente"] };
+const lsget = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const lsset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const DIASL = ["DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"];
+S.dark = lsget("sm_dark", false); S.mob = false; S.filter = "Todos"; S.q2 = ""; S.cache = {}; S.fdoc = null; S.done = lsget("sm_done", {}); S.nid = lsget("sm_nid", null); S.showUp = false; S.pop = false; S.exam = null; S.fcs = { i: 0, flip: false, ok: 0, rev: 0 };
+S.noteTick = 0;
+function toast(msg) { document.querySelectorAll(".toast").forEach((t) => t.remove()); const t = h("div", { class: "toast" }, ico("ok", 17), msg); document.body.append(t); setTimeout(() => t.remove(), 3800); }
+function setTalk(on) { document.querySelectorAll(".tutor-avatar").forEach((o) => o.classList.toggle("talking", on)); }
+const daysTo = (d) => Math.ceil((new Date(d + "T12:00:00") - new Date()) / 864e5);
+const avgMastery = () => { const c = S.st.conceptos.filter((x) => x.score != null); return c.length ? Math.round((c.reduce((a, b) => a + b.score, 0) / c.length) * 100) : 0; };
+const docPct = (d) => Math.round((100 * (d.dominados || 0)) / Math.max(1, d.conceptos || 1));
+function subjects() {
+  const m = {}; S.st.docs.forEach((d) => { const t = d.tema || "General"; (m[t] = m[t] || []).push(d); });
+  const ex = S.st.profile && S.st.profile.exam_date ? daysTo(S.st.profile.exam_date) : null;
+  return Object.keys(m).map((t, i) => ({ name: t, docs: m[t], chapter: m[t][0].titulo, progress: Math.round(m[t].reduce((a, d) => a + docPct(d), 0) / m[t].length), color: COL[i % 4], icon: ["◉", "⌂", "∑", "✳"][i % 4], due: ex != null && ex >= 0 ? "Examen en " + ex + " días" : "Sin examen cargado" }));
+}
+async function loadDoc(id) { if (S.cache[id]) return S.cache[id]; const r = await api("/api/doc", { doc: id }); S.cache[id] = r.doc; return r.doc; }
+async function openDoc2(id) { const d = await guard(() => loadDoc(id)); if (!d) return; S.doc = d; S.expl = null; go("doc"); }
+openDoc = async (id, tab, full) => { if (full) S.cache[id] = full; await openDoc2(id); };
+
+const pageHead = (eyebrow, title, sub, action) => h("div", { class: "page-header" }, h("div", null, h("div", { class: "eyebrow" }, eyebrow), h("h1", null, title), h("p", null, sub)), action ? bt("btn-primary", action[0], "l" + action[1], action[2]) : null);
+const stat = (ic, label, val, ch, tone) => h("div", { class: "stat-card" }, h("div", { class: "stat-icon " + tone }, ico(ic, 18)), h("span", null, label), h("strong", null, val), h("small", null, ch));
+const sel = (opts, val, fn, cls) => { const s = h("select", { class: cls || "" }, opts.map((o) => h("option", { value: o[0], selected: String(o[0]) === String(val) }, o[1]))); s.addEventListener("change", (e) => fn(e.target.value)); return s; };
+
+/* ---------- gráficos SVG ---------- */
+function areaChart(data, area) {
+  const W = 560, H = 230, L = 34, B = 26, T = 10, mx = Math.max(60, ...data.map((d) => d[1])) * 1.15, n = data.length;
+  const X = (i) => L + (i * (W - L - 10)) / Math.max(1, n - 1), Y = (v) => T + (1 - v / mx) * (H - T - B), s = sv("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", height: "100%", preserveAspectRatio: "none" });
+  for (let k = 0; k <= 4; k++) { const v = (mx * k) / 4; s.append(sv("line", { x1: L, x2: W - 10, y1: Y(v), y2: Y(v), stroke: "#eeedf4" }), sv("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#9997a9" }, Math.round(v))); }
+  if (area) {
+    const pts = data.map((d, i) => X(i) + "," + Y(d[1])), g = sv("defs", {}, sv("linearGradient", { id: "af", x1: 0, y1: 0, x2: 0, y2: 1 }, sv("stop", { offset: "0%", "stop-color": "#7771df", "stop-opacity": 0.25 }), sv("stop", { offset: "100%", "stop-color": "#7771df", "stop-opacity": 0 })));
+    s.append(g, sv("path", { d: "M" + pts.join("L") + "L" + X(n - 1) + "," + Y(0) + "L" + X(0) + "," + Y(0) + "Z", fill: "url(#af)" }), sv("path", { d: "M" + pts.join("L"), fill: "none", stroke: "#7771df", "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    data.forEach((d, i) => s.append(sv("circle", { cx: X(i), cy: Y(d[1]), r: 3.5, fill: "#fff", stroke: "#7771df", "stroke-width": 2 }, sv("title", {}, d[1] + " min"))));
+  } else {
+    const bw = ((W - L - 10) / n) * 0.55;
+    data.forEach((d, i) => { const cx = L + ((i + 0.5) * (W - L - 10)) / n; s.append(sv("rect", { x: cx - bw / 2, y: Y(d[1]), width: bw, height: Math.max(2, Y(0) - Y(d[1])), rx: 6, fill: "#7771df" }, sv("title", {}, d[1] + " min"))); });
+  }
+  data.forEach((d, i) => s.append(sv("text", { x: area ? X(i) : L + ((i + 0.5) * (W - L - 10)) / n, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "#9997a9" }, dow(d[0]))));
+  return s;
+}
+
+/* ---------- shell ---------- */
+const NAVG = [["ESPACIO DE ESTUDIO", [["dash", "Panel"], ["subj", "Mis materias"], ["docs", "Mis apuntes"], ["chat", "Tutor IA"], ["fla", "Flashcards"], ["exam", "Exámenes de práctica"], ["ref", "Refuerzo inteligente"]]], ["MI APRENDIZAJE", [["plan", "Plan de estudio"], ["map", "Mapa de conocimiento"], ["notes", "Notas inteligentes"], ["ana", "Analíticas"]]]];
+const PAGE = { dash: "Panel", subj: "Mis materias", docs: "Mis apuntes", doc: "Documento", chat: "Tutor IA", fla: "Flashcards", exam: "Exámenes de práctica", ref: "Refuerzo inteligente", plan: "Plan de estudio", map: "Mapa de conocimiento", notes: "Notas inteligentes", ana: "Analíticas" };
+function nav(k) { S.mob = false; if (k === "chat") S.pending = null; go(k); }
+function shell(content) {
+  const st = S.st, p = st.profile || {}, on = (k) => S.view === k || (S.view === "doc" && k === "docs");
+  const app = h("div", { class: "app" + (S.dark ? " dark" : "") });
+  const side = h("aside", { class: "sidebar" + (S.mob ? " mobile-open" : "") },
+    h("div", { class: "brand" }, h("div", { class: "brand-mark" }, ico("cap", 19)), h("span", null, "StudyMate", h("span", { class: "brand-dot" }, ".")), h("button", { class: "icon-btn sidebar-close", onclick: () => { S.mob = false; draw(); } }, ico("x", 17))),
+    h("button", { class: "workspace-switch" }, h("div", { class: "workspace-avatar" }, (p.name || "S")[0].toUpperCase()), h("span", null, h("b", null, "Espacio de " + (p.name || "estudiante")), h("small", null, "Nivel " + st.stats.nivel)), ico("chl", 15)),
+    h("div", { class: "nav-scroll" }, NAVG.map(([lab, items]) => h("div", { class: "nav-group" }, h("div", { class: "nav-label" }, lab), items.map(([k, t]) => h("button", { class: "nav-item" + (on(k) ? " active" : ""), onclick: () => nav(k) }, ico(k, 17), h("span", null, t), k === "chat" ? h("span", { class: "nav-new" }, "IA") : null))))),
+    h("div", { class: "sidebar-bottom" },
+      h("div", { class: "upgrade-card" }, h("div", { class: "upgrade-icon" }, ico("spark", 16)), h("b", null, "Estudiá a tu manera"), h("p", null, "Subí un apunte y armo tu plan con IA."), h("button", { onclick: () => { S.showUp = true; go("docs"); } }, "Subir apunte ", ico("arr", 13))),
+      h("button", { class: "nav-item", onclick: () => { S.dark = !S.dark; lsset("sm_dark", S.dark); draw(); } }, ico("set", 17), h("span", null, "Apariencia"), h("span", { class: "nav-new" }, S.dark ? "Oscuro" : "Claro")),
+      h("button", { class: "user-profile", onclick: () => { S.pop = !S.pop; draw(); } }, h("div", { class: "profile-avatar" }, p.emoji || "🥳"), h("span", null, h("b", null, p.name || "Estudiante"), h("small", null, "Cuenta de estudiante")), ico("more", 18))));
+  const q = h("input", { placeholder: "Preguntale a tu tutor…" });
+  q.addEventListener("keydown", (e) => { if (e.key === "Enter" && q.value.trim()) { S.pending = q.value.trim(); S.scope = "all"; go("chat"); } });
+  const top = h("header", { class: "topbar" }, h("button", { class: "icon-btn mobile-menu", onclick: () => { S.mob = true; draw(); } }, ico("menu", 20)),
+    h("div", { class: "breadcrumb" }, h("span", null, "Espacio"), ico("chr", 14), h("b", null, PAGE[S.view])),
+    h("div", { class: "top-actions" }, DEMO ? h("span", { class: "demo-chip" }, S.fallback ? "BEDROCK SIN CUPO · DATOS DE EJEMPLO" : "MODO DEMO") : null,
+      h("span", { class: "pts-chip" }, ico("flame", 14), st.stats.racha + " días"), h("span", { class: "pts-chip" }, ico("star", 14), st.stats.points + " pts"),
+      h("div", { class: "top-search" }, ico("search", 15), q, h("kbd", null, "↵")),
+      h("button", { class: "icon-btn notification-btn", onclick: () => toast("¡Estás al día!") }, ico("bell", 18), h("i")),
+      h("button", { class: "top-avatar", onclick: () => { S.pop = !S.pop; draw(); } }, p.emoji || (p.name || "M")[0].toUpperCase())));
+  const main = h("main", { class: "main" }, top, h("div", { class: "content" }, content), h("footer", { class: "app-footer" }, h("span", null, "© 2026 StudyMate · Hackathon AWS desde cero"), h("span", null, h("i", { class: "status-dot" }), "Todos los sistemas operativos", h("span", { class: "footer-sep" }, "·"), DEMO ? (S.fallback ? "Bedrock sin cupo en esta cuenta" : "Modo demo") : "Conectado a AWS")));
+  app.append(side, main);
+  if (S.mob) app.append(h("div", { class: "scrim", onclick: () => { S.mob = false; draw(); } }));
+  if (S.pop) {
+    const nm = h("input", { class: "pop-input", value: p.name || "", placeholder: "Tu nombre" });
+    app.append(h("div", { class: "profile-popover" }, h("div", { class: "profile-pop-head" }, h("div", { class: "profile-avatar" }, p.emoji || "🥳"), h("div", null, h("b", null, p.name || "Estudiante"), h("small", null, "Espacio de estudio"))), nm,
+      h("div", { class: "emoji-row" }, ["🥳", "😎", "🤓", "🧠", "🦊", "🚀", "🌟", "💜"].map((e) => h("button", { onclick: async () => { await guard(() => api("/api/profile", { emoji: e })); await refresh(); draw(); } }, e))),
+      h("button", { onclick: async () => { await guard(() => api("/api/profile", { name: nm.value.trim() || "Estudiante" })); await refresh(); S.pop = false; draw(); toast("Perfil actualizado"); } }, "Guardar nombre"),
+      h("button", { onclick: () => { S.pop = false; go("plan"); } }, "Configurar mi examen")));
+  }
+  return app;
+}
+
+/* ---------- 1. PANEL ---------- */
+let timer = null;
+function timerBox() {
+  const lab = h("b", null, "25:00"), b = h("button", { class: "timer-btn" }, "▶ Estudiar");
+  let left = 25 * 60;
+  const tick = () => { lab.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); };
+  if (timer) { clearInterval(timer); timer = null; }
+  b.onclick = async () => {
+    if (timer) { clearInterval(timer); timer = null; const done = Math.max(1, Math.round((25 * 60 - left) / 60)); b.textContent = "▶ Estudiar"; left = 25 * 60; tick(); await finishStudy(done); return; }
+    b.textContent = "⏹ Terminar";
+    timer = setInterval(async () => { left--; tick(); if (left <= 0) { clearInterval(timer); timer = null; left = 25 * 60; b.textContent = "▶ Estudiar"; tick(); await finishStudy(25); } }, 1000);
+  };
+  tick(); return h("div", { class: "hero-timer" }, ico("clock", 15), "Pomodoro ", lab, b);
+}
+async function finishStudy(min) { const r = await guard(() => api("/api/study", { minutes: min })); if (r) { toast("¡+" + r.puntos_ganados + " puntos por " + min + " min de estudio!"); await refresh(); draw(); } }
+function task(title, meta, key, fn) { const c = !!S.done[key]; return h("label", { class: "task-item" + (c ? " completed" : "") }, h("input", { type: "checkbox", checked: c, onchange: (e) => { S.done[key] = e.target.checked; lsset("sm_done", S.done); draw(); } }), h("span", { class: "custom-check" }, ico("chk", 12)), h("span", { class: "task-copy", onclick: (e) => { if (fn) { e.preventDefault(); fn(); } } }, h("b", null, title), h("small", null, meta)), ico("more", 17)); }
+function vDash() {
+  const st = S.st, s = st.stats, p = st.profile || {}, now = new Date(), weak = st.conceptos.filter((c) => c.estado === "debil"), subs = subjects();
+  const w0 = weak[0] || st.conceptos.filter((c) => c.estado === "pendiente")[0];
+  const hero = h("div", { class: "hero-banner" }, h("div", { class: "hero-copy" }, h("div", { class: "hero-pill" }, ico("spark", 13), " TU COMPAÑERO DE ESTUDIO CON IA"), h("h2", null, "Hacé de hoy", h("br"), "un ", h("em", null, "día de aprendizaje.")),
+    h("p", null, w0 ? "Tu próximo paso está listo. Reforcemos «" + w0.nombre + "»." : st.docs.length ? "Tenés " + st.docs.length + " apunte(s). Elegí qué repasar." : "Subí tu primer apunte y armo todo tu plan de estudio."),
+    h("div", { class: "hero-actions" }, bt("btn-white", w0 ? "Seguir aprendiendo " : "Subir apunte ", "r" + "arr", () => { if (w0) go("ref"); else { S.showUp = true; go("docs"); } }), timerBox())),
+    h("div", { class: "hero-art" }, h("div", { class: "orbit orbit-one" }), h("div", { class: "orbit orbit-two" }), h("div", { class: "hero-glass-card" }, h("div", { class: "mini-card-icon" }, ico("map", 22)), h("b", null, "Detector de lagunas"), h("span", null, w0 ? w0.nombre : "Sin lagunas detectadas"), h("div", { class: "mini-progress" }, h("i", { style: "width:" + Math.round((w0 && w0.score ? w0.score : 0.05) * 100) + "%" })), h("small", null, w0 ? Math.round((w0.score || 0) * 100) + "% de dominio · A practicar" : "Todo bajo control")), h("div", { class: "float-bubble bubble-one" }, ico("spark", 17)), h("div", { class: "float-bubble bubble-two" }, ico("subj", 17))));
+  const stats = h("div", { class: "stat-grid" }, stat("subj", "Materias activas", String(subs.length).padStart(2, "0"), st.docs.length + " apuntes cargados", "purple"), stat("clock", "Estudio esta semana", String(s.horas_semana).replace(".", ",") + " h", s.points + " / " + s.meta + " pts", "blue"), stat("target", "Dominio promedio", avgMastery() + "%", "En " + st.conceptos.filter((c) => c.score != null).length + " conceptos", "green"), stat("flame", "Racha de estudio", s.racha + " días", "Nivel " + s.nivel, "orange"));
+  const srows = subs.length ? subs.slice(0, 3).map((x) => h("div", { class: "subject-row", style: "cursor:pointer", onclick: () => { S.filter = x.name; go("docs"); } }, h("div", { class: "subject-symbol " + x.color }, x.icon), h("div", { class: "subject-info" }, h("b", null, x.name), h("small", null, x.chapter), h("div", { class: "progress-track" }, h("i", { class: x.color, style: "width:" + x.progress + "%" }))), h("div", { class: "subject-percent" }, h("b", null, x.progress + "%"), h("small", null, x.due)))) : [h("p", { class: "empty-note" }, "Todavía no subiste apuntes. Subí uno para ver tus materias acá.")];
+  const rec = h("section", { class: "panel recommendation-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Recomendado para vos"), h("p", null, "Según tus respuestas recientes")), h("span", { class: "sparkle-badge" }, ico("spark", 15))),
+    h("div", { class: "recommendation-content" }, h("div", { class: "rec-icon" }, ico("map", 22)), h("div", { class: "rec-tag" }, "ÁREA DE FOCO"), h("h4", null, w0 ? "Reforzar " + w0.nombre : "Generá tu primer examen"), h("p", null, st.recomendacion || "Subí tus apuntes y detecto qué conceptos te cuestan."), h("div", { class: "rec-meta" }, h("span", null, ico("clock", 13), " 15 min"), h("span", null, ico("target", 13), " 5 ejercicios")), bt("btn-primary full", "Empezar práctica ", "rarr", () => go(weak.length ? "ref" : "exam"))));
+  const today = (st.plan || []).filter((e) => e.fecha === TODAY), tasks = (today.length ? today : (st.plan || []).slice(0, 3)).slice(0, 3);
+  const plan = h("section", { class: "panel tasks-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Plan de hoy"), h("p", null, "Pasos chicos para avanzar")), h("button", { class: "text-btn", onclick: () => go("plan") }, "Ver plan ", ico("arr", 14))), h("div", { class: "task-list" }, tasks.length ? tasks.map((e, i) => task(e.titulo, e.hora + " · " + e.min + " min", e.fecha + e.hora, () => (e.tipo === "refuerzo" ? go("ref") : e.doc ? openDoc2(e.doc) : go("docs")))) : [h("p", { class: "empty-note" }, "Cargá la fecha de tu examen para generar tu plan.")]));
+  return h("div", null, h("div", { class: "page-header" }, h("div", null, h("div", { class: "eyebrow" }, DIASL[now.getDay()] + ", " + now.getDate() + " DE " + MESES[now.getMonth()].toUpperCase()), h("h1", null, "Hola, " + (p.name || "estudiante")), h("p", null, "Un poco de progreso cada día suma grandes resultados.")), bt("btn-primary", "Agregar apuntes", "lup", () => { S.showUp = true; go("docs"); })), hero, stats,
+    h("div", { class: "dashboard-grid" }, h("section", { class: "panel subjects-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Tus materias"), h("p", null, "Seguí lo que estás aprendiendo")), h("button", { class: "text-btn", onclick: () => go("subj") }, "Ver todas ", ico("arr", 14))), h("div", { class: "subject-list" }, srows)), rec),
+    h("div", { class: "dashboard-grid lower-grid" }, h("section", { class: "panel chart-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Tu actividad de estudio"), h("p", null, "Tiempo dedicado esta semana")), h("span", { class: "chart-total" }, String(s.horas_semana).replace(".", ",") + " h ", h("small", null, "total"))), h("div", { class: "chart-wrap" }, areaChart(s.semana, true))), plan));
+}
+
+/* ---------- 2. MATERIAS ---------- */
+function vSubj() {
+  const subs = subjects();
+  return h("div", null, pageHead("TU ESPACIO DE APRENDIZAJE", "Mis materias", "Todas tus cursadas, ordenadas en un solo lugar.", ["Agregar apuntes", "plus", () => { S.showUp = true; go("docs"); }]),
+    subs.length ? h("div", { class: "subject-cards" }, subs.map((x) => h("div", { class: "subject-card panel" }, h("div", { class: "subject-symbol large " + x.color }, x.icon), h("div", { class: "subject-card-top" }, h("span", { class: "subject-tag" }, x.due), ico("more", 18)), h("h3", null, x.name), h("p", null, x.docs.length + " apunte(s) · " + x.chapter), h("div", { class: "subject-card-progress" }, h("div", null, h("span", null, "Progreso de aprendizaje"), h("b", null, x.progress + "%")), h("div", { class: "progress-track" }, h("i", { class: x.color, style: "width:" + x.progress + "%" }))), bt("btn-secondary full", "Abrir materia ", "rarr", () => { S.filter = x.name; go("docs"); })))) : card("", h("p", { class: "empty-note" }, "Todavía no hay materias. Subí tu primer apunte y se crean solas.")));
+}
+
+/* ---------- 3. APUNTES ---------- */
+function upModal() {
+  let file = null;
+  const lab = h("div", { class: "selected-files" });
+  const go2 = bt("btn-primary", "Subir y procesar con IA ", "rarr", () => { if (!file) return; S.showUp = false; doUpload(file); }); go2.disabled = true;
+  const setF = (f) => { file = f; lab.textContent = ""; if (f) lab.append(h("div", null, ico("file", 16), h("span", null, f.name), h("small", null, (f.size / 1024 / 1024).toFixed(1) + " MB"))); go2.disabled = !f; };
+  const input = h("input", { type: "file", accept: ".pdf,.docx,.txt,.md,image/*", onchange: (e) => setF(e.target.files[0]) });
+  const dz = h("label", { class: "drop-zone" }, input, h("div", { class: "drop-icon" }, ico("cup", 27)), h("b", null, "Soltá tu archivo acá"), h("span", null, "o ", h("u", null, "buscalo"), " en tu dispositivo"), h("small", null, "PDF, DOCX, TXT o foto del cuaderno · máx. 4 MB"));
+  ["dragover", "dragenter"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("dragging"); }));
+  ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("dragging"); }));
+  dz.addEventListener("drop", (e) => setF(e.dataTransfer.files[0]));
+  return h("div", { class: "modal-backdrop", onmousedown: (e) => { if (e.target === e.currentTarget) { S.showUp = false; draw(); } } }, h("div", { class: "modal" }, h("div", { class: "modal-head" }, h("div", null, h("h3", null, "Subir apuntes"), h("p", null, "La IA arma resumen, flashcards, examen y plan.")), h("button", { class: "icon-btn", onclick: () => { S.showUp = false; draw(); } }, ico("x", 19))), dz, lab, h("div", { class: "modal-actions" }, bt("btn-secondary", "Cancelar", null, () => { S.showUp = false; draw(); }), go2)));
+}
+function vDocs() {
+  const temas = ["Todos"].concat(Array.from(new Set(S.st.docs.map((d) => d.tema || "General"))));
+  const list = S.st.docs.filter((d) => (S.filter === "Todos" || (d.tema || "General") === S.filter) && d.titulo.toLowerCase().includes(S.q2.toLowerCase()));
+  const labs = ["Leyendo el documento", "Extrayendo capítulos y conceptos", "Armando flashcards y examen"];
+  const proc = S.up ? card("proc", h("b", null, "Procesando «" + S.up.name + "» con Textract y Bedrock"), h("div", { class: "steps" }, labs.map((t, i) => h("div", { class: i < S.up.step ? "done" : i === S.up.step ? "on" : "" }, (i < S.up.step ? "✔ " : i === S.up.step ? "⏳ " : "○ ") + t)))) : null;
+  const s = h("input", { placeholder: "Buscar un apunte…", value: S.q2 }); s.addEventListener("input", (e) => { S.q2 = e.target.value; S.keepFocus = true; draw(); });
+  return h("div", null, pageHead("TU BIBLIOTECA", "Mis apuntes", "Todos tus materiales de estudio en un espacio ordenado.", ["Subir apunte", "up", () => { S.showUp = true; draw(); }]), proc,
+    h("div", { class: "materials-toolbar" }, h("div", { class: "filter-tabs" }, temas.map((t) => h("button", { class: S.filter === t ? "selected" : "", onclick: () => { S.filter = t; draw(); } }, t))), h("div", { class: "materials-search" }, ico("search", 15), s, ico("sl", 16))),
+    h("div", { class: "document-grid" }, list.map((d, i) => h("div", { class: "document-card panel" }, h("div", { class: "doc-card-top" }, h("div", { class: "file-icon " + FCOL[i % 4] }, ico("file", 22)), h("button", { class: "icon-btn" }, ico("more", 18))), h("h3", null, d.titulo), h("p", null, (d.tema || "General") + " ", h("span", null, "·"), " " + d.capitulos + " capítulos · " + d.conceptos + " conceptos"), h("div", { class: "doc-card-bottom" }, h("span", null, d.archivo || "apunte"), h("span", { class: "doc-status ready" }, h("i"), docPct(d) + "% dominado")), h("button", { class: "doc-open", onclick: () => openDoc2(d.id) }, "Abrir apunte ", ico("aur", 14)))),
+      h("button", { class: "upload-card", onclick: () => { S.showUp = true; draw(); } }, h("div", { class: "upload-card-icon" }, ico("cup", 24)), h("b", null, "Agregar un apunte"), h("span", null, "PDF, DOCX, TXT o foto"))),
+    h("div", { class: "tip-banner" }, ico("bulb", 18), h("span", null, h("b", null, "Tip de estudio"), " — Subí cada unidad por separado: la IA detecta mejor tus lagunas y arma exámenes más precisos.")));
+}
+
+/* ---------- 4. DOCUMENTO ---------- */
+function vDoc() {
+  const d = S.doc; if (!d) return vDocs();
+  const meta = S.st.docs.find((x) => x.id === d.id) || {}, hechas = meta.hechas || [], chaps = d.capitulos || [];
+  const read = h("section", { class: "panel reader-panel" }, h("div", { class: "reader-toolbar" }, h("span", { class: "subject-tag" }, (d.tema || "Apunte").toUpperCase() + " · " + chaps.length + " CAPÍTULOS"), h("div", null, h("button", { class: "icon-btn", title: "Exportar", onclick: exportDoc }, ico("dl", 16)), h("button", { class: "icon-btn", title: "Escuchar", onclick: () => speak(chaps.map((c) => c.titulo + ". " + c.resumen).join(" ")) }, ico("vol", 16)), h("button", { class: "icon-btn", title: "Borrar", onclick: delDoc }, ico("x", 16)))),
+    h("div", { class: "pdf-page" }, h("div", { class: "pdf-kicker" }, (d.tema || "APUNTE").toUpperCase()), h("h2", null, d.titulo), h("p", { class: "pdf-lead" }, "Resumen generado con IA a partir de tu documento"), h("div", { class: "pdf-rule" }),
+      chaps.map((c, i) => { const done = hechas.indexOf(i) >= 0; return h("div", { class: "chap", id: "chap" + i }, h("h3", null, (i + 1) + ". " + c.titulo), h("p", null, c.resumen), h("ul", { class: "pdf-list" }, (c.puntos || []).map((x) => h("li", null, x))), h("div", { class: "chap-actions" }, h("button", { class: "mini-btn", onclick: () => speak(c.titulo + ". " + c.resumen) }, ico("vol", 13), " Escuchar"), h("button", { class: "mini-btn" + (done ? " done" : ""), onclick: async (e) => { if (done) return; e.currentTarget.disabled = true; const r = await guard(() => api("/api/lesson", { doc: d.id, idx: i })); if (r) { await refresh(); toast("¡Lección completada! +25 puntos"); draw(); } } }, ico("chk", 13), done ? " Completada" : " Marcar lección completada"))); }),
+      h("div", { class: "pdf-page-number" }, "SELECCIONÁ UN TEXTO PARA SUBRAYAR, ANOTAR O PREGUNTARLE A LA IA")));
+  const lv = h("div", { class: "lvl" }, [["simple", "Simple"], ["intermedio", "Intermedio"], ["avanzado", "Avanzado"]].map(([k, l]) => h("button", { class: S.lvl === k ? "on" : "", onclick: () => { S.lvl = k; S.expl = null; draw(); } }, l)));
+  const chapSel = h("label", { class: "chapter-select" }, "CAPÍTULO", sel(chaps.map((c, i) => [i, (i + 1) + ". " + c.titulo]), 0, (v) => { const el = document.getElementById("chap" + v); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }));
+  const con = (d.conceptos || []).map((c) => { const t = stateOfConcept(c.nombre); return h("div", { class: "map-concept-row" }, h("span", null, c.nombre), h("span", { class: "mastery-status " + TONE[t.estado][0] }, TONE[t.estado][1])); });
+  const ai = h("aside", { class: "panel document-ai-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "StudyMate IA"), h("p", null, "Entendé este documento")), h("span", { class: "sparkle-badge" }, ico("spark", 15))), chapSel,
+    h("div", { class: "ai-action-list" },
+      aiBtn("file", "Explicación adaptada", "Reescribe tus apuntes a tu nivel", async () => { const r = await guard(() => api("/api/explain", { doc: d.id, level: S.lvl })); if (r) { S.expl = r.texto; draw(); } }),
+      aiBtn("fla", "Estudiar flashcards", "Repaso activo", () => { S.fdoc = d.id; S.fcs = { i: 0, flip: false, ok: 0, rev: 0 }; go("fla"); }),
+      aiBtn("exam", "Generar preguntas", "Poné a prueba lo que sabés", () => { S.edoc = d.id; go("exam"); }),
+      aiBtn("chat", "Preguntar sobre este texto", "Chat con tus apuntes", () => { S.scope = d.id; go("chat"); })),
+    h("div", { class: "summary-box" }, h("div", { class: "summary-title" }, h("b", null, ico("spark", 14), " Explicación"), lv), h("p", { class: "expl-text" }, S.expl || "Elegí un nivel y tocá «Explicación adaptada»: la IA reescribe tus apuntes para que los entiendas mejor."), S.expl ? h("button", { class: "text-btn", onclick: () => speak(S.expl) }, "Escuchar ", ico("vol", 13)) : null),
+    h("div", { class: "summary-box" }, h("div", { class: "summary-title" }, h("b", null, "Conceptos del apunte")), con),
+    h("div", { class: "source-note" }, ico("help", 13), " Contenido generado a partir de tu documento. Revisalo con tu material original."));
+  return h("div", null, pageHead("ESPACIO DE DOCUMENTO", d.titulo, "Leé, entendé y convertí tu material en aprendizaje activo.", ["Preguntarle al tutor", "spark", () => { S.scope = d.id; go("chat"); }]), h("div", { class: "doc-workspace-grid" }, read, ai));
+}
+const aiBtn = (ic, t, s, fn) => h("button", { onclick: fn }, ico(ic, 16), h("span", null, h("b", null, t), h("small", null, s)), ico("arr", 14));
+function stateOfConcept(n) { const c = S.st.conceptos.find((x) => x.doc === (S.doc || {}).id && x.nombre === n); return c || { estado: "pendiente", score: null }; }
+
+/* ---------- 5. TUTOR ---------- */
+function vChat() {
+  if (S.pending && !S.loading) setTimeout(sendChat, 0);
+  const box = h("div", { class: "chat-messages" }, h("div", { class: "message assistant" }, h("div", { class: "message-avatar" }, ico("spark", 15)), h("div", { class: "message-body" }, h("div", { class: "message-name" }, "StudyMate IA"), h("p", null, "¡Hola! Soy tu tutor. Preguntame lo que quieras sobre tus apuntes: respondo solo con lo que está en tu material y, si no lo encuentro, te lo digo."))),
+    S.chat.map((m) => h("div", { class: "message " + (m.r === "u" ? "user" : "assistant") }, h("div", { class: "message-avatar" }, m.r === "u" ? ((S.st.profile || {}).name || "M")[0].toUpperCase() : ico("spark", 15)), h("div", { class: "message-body" }, h("div", { class: "message-name" }, m.r === "u" ? "Vos" : "StudyMate IA"), h("p", null, m.t), m.f && m.f.length ? h("div", { class: "source-list" }, h("span", null, "Fuentes de tus apuntes"), m.f.map((s) => h("small", null, ico("file", 12), s))) : null, m.r === "a" ? h("button", { class: "mini-btn", onclick: () => speak(m.t) }, ico("vol", 13), " Escuchar") : null))),
+    S.loading ? h("div", { class: "message assistant" }, h("div", { class: "message-avatar" }, ico("spark", 15)), h("div", { class: "typing" }, h("i"), h("i"), h("i"))) : null);
+  const input = h("input", { placeholder: "Preguntá lo que quieras sobre tus apuntes…" });
+  const send = (t) => { const q = (t || input.value).trim(); if (!q || S.loading) return; S.pending = q; sendChat(); };
+  input.addEventListener("keydown", (e) => e.key === "Enter" && send());
+  setTimeout(() => (box.scrollTop = box.scrollHeight), 0);
+  const ctx = h("div", { class: "chat-context" }, h("span", null, ico("subj", 14), " Apunte"), sel([["all", "Todos mis apuntes"]].concat(S.st.docs.map((d) => [d.id, d.titulo])), S.scope, (v) => { S.scope = v; }), h("span", { class: "context-divider" }), h("span", null, "Voz"), sel([["0", "Texto"], ["1", "Responder en voz"]], S.voice ? "1" : "0", (v) => { S.voice = v === "1"; }));
+  const first = S.st.docs[0];
+  const chat = h("section", { class: "panel tutor-chat" }, h("div", { class: "chat-top" }, h("div", { class: "tutor-avatar" }, ico("spark", 18)), h("div", null, h("b", null, "StudyMate IA"), h("small", null, h("i", { class: "status-dot" }), "Lista para ayudarte")), h("button", { class: "icon-btn", onclick: () => { S.chat = []; draw(); } }, ico("rot", 17))), ctx, box,
+    h("div", { class: "quick-prompts" }, ["Resumime lo más importante", "Dame un ejemplo", "¿Qué debería repasar?"].map((t) => h("button", { onclick: () => send(t) }, t))),
+    h("div", { class: "chat-input" }, input, h("button", { class: "mic", title: "Dictar", onclick: () => listen((t) => { input.value = t; send(); }) }, ico("mic", 17)), h("button", { onclick: () => send() }, ico("send", 17))), h("div", { class: "chat-disclaimer" }, ico("help", 12), " Responde solo con tus apuntes (Amazon Bedrock). Verificá lo importante con tu material."));
+  const side = h("aside", { class: "tutor-side" }, h("div", { class: "panel side-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Contexto de estudio"), h("p", null, "Lo que tu tutor puede consultar"))), S.st.docs.slice(0, 4).map((d, i) => h("div", { class: "context-doc" }, h("div", { class: "file-icon " + FCOL[i % 4] }, ico("file", 17)), h("div", null, h("b", null, d.titulo), h("small", null, d.capitulos + " capítulos")), ico("ok", 15))), S.st.docs.length ? null : h("p", { class: "empty-note" }, "Sin apuntes todavía."), h("button", { class: "text-btn", onclick: () => go("docs") }, "Administrar apuntes ", ico("arr", 13))),
+    h("div", { class: "panel side-panel tutor-tips" }, h("div", { class: "sparkle-badge" }, ico("bulb", 16)), h("h3", null, "Probá preguntar"), ["Explicame el tema más difícil con un ejemplo", "¿Cuáles son los conceptos clave de mis apuntes?", "Armame una pregunta de práctica"].map((t) => h("button", { onclick: () => send(t) }, t))));
+  return h("div", null, pageHead("TU COMPAÑERO DE IA", "Tutor IA", "Preguntá, explorá ideas y entendé tus apuntes en profundidad.", null), h("div", { class: "tutor-layout" }, chat, side));
+}
+
+/* ---------- 6. FLASHCARDS ---------- */
+function vFla() {
+  const id = S.fdoc || (S.st.docs[0] || {}).id; if (!id) return h("div", null, pageHead("REPASO ACTIVO", "Flashcards", "Fortalecé tu memoria con práctica corta y enfocada.", null), card("", h("p", { class: "empty-note" }, "Subí un apunte para generar tus flashcards.")));
+  const d = S.cache[id]; if (!d) { loadDoc(id).then(() => draw()); return h("div", null, pageHead("REPASO ACTIVO", "Flashcards", "Cargando tu mazo…", null)); }
+  const cards = d.flashcards || [], F = S.fcs, c = cards[F.i % Math.max(1, cards.length)];
+  const next = async (ok) => { await guard(() => api("/api/answer", { doc: id, concepto: c.concepto, ok })); ok ? F.ok++ : F.rev++; await refresh(); F.i = (F.i + 1) % cards.length; F.flip = false; draw(); };
+  const pick = sel(S.st.docs.map((x) => [x.id, x.titulo]), id, (v) => { S.fdoc = v; S.fcs = { i: 0, flip: false, ok: 0, rev: 0 }; draw(); });
+  if (!c) return h("div", null, card("", "Este apunte no tiene flashcards."));
+  return h("div", null, pageHead("REPASO ACTIVO", "Flashcards", "Fortalecé tu memoria con práctica corta y enfocada.", ["Crear examen", "spark", () => { S.edoc = id; go("exam"); }]),
+    h("div", { class: "flash-layout" }, h("div", { class: "flash-main" }, h("div", { class: "flash-meta" }, h("span", { class: "subject-tag" }, "MAZO"), pick, h("span", null, (F.i + 1) + " de " + cards.length)),
+      h("button", { class: "flashcard" + (F.flip ? " flipped" : ""), onclick: () => { F.flip = !F.flip; draw(); } }, h("span", { class: "flash-card-label" }, F.flip ? "RESPUESTA" : "PREGUNTA"), h("span", { class: "flash-card-text" }, F.flip ? c.dorso : c.frente), h("span", { class: "flip-hint" }, ico("rot", 14), " Tocá para dar vuelta")),
+      h("div", { class: "flash-controls" }, bt("btn-secondary", "Anterior", "lchl", () => { F.i = (F.i + cards.length - 1) % cards.length; F.flip = false; draw(); }), bt("btn-primary", "Siguiente ", "rchr", () => { F.i = (F.i + 1) % cards.length; F.flip = false; draw(); })),
+      h("div", { class: "difficulty-row" }, h("span", null, "¿Qué tan bien la sabías?"), h("div", null, [["Otra vez", false], ["Difícil", false], ["Bien", true], ["Fácil", true]].map(([t, ok]) => h("button", { onclick: () => next(ok) }, t))))),
+    h("aside", { class: "panel flash-side" }, h("h3", null, "Resumen de la sesión"), h("div", { class: "flash-stat" }, h("span", null, "Tarjetas del mazo"), h("b", null, cards.length)), h("div", { class: "flash-stat" }, h("span", null, "Para repasar"), h("b", null, F.rev)), h("div", { class: "flash-stat" }, h("span", null, "Dominadas"), h("b", { class: "green-text" }, F.ok)), h("div", { class: "divider" }), h("h4", null, "Método de estudio"), h("p", null, "Calificá cada tarjeta con honestidad. StudyMate usa tus respuestas para medir tu dominio de cada concepto."), h("div", { class: "spaced-pill" }, ico("map", 15), " Detector de lagunas"))));
+}
+
+/* ---------- 7. EXÁMENES ---------- */
+let examTimer = null;
+function vExam() {
+  const X = S.exam;
+  if (X && !X.done) {
+    const q = X.list[X.i], tl = h("span", { class: "exam-time" }, "00:00");
+    if (examTimer) clearInterval(examTimer); const t0 = X.t0 || (X.t0 = Date.now());
+    examTimer = setInterval(() => { if (!document.body.contains(tl)) return clearInterval(examTimer); const s = Math.floor((Date.now() - t0) / 1000); tl.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 500);
+    const pick = (k) => { if (X.ans != null) return; X.ans = k; if (k === q.correcta) X.score++; draw(); guard(() => api("/api/answer", { doc: X.doc, concepto: q.concepto, ok: k === q.correcta })).then(() => refresh()); };
+    return h("div", null, pageHead("MODO PRÁCTICA", "Examen de práctica", (X.title || "") + " · " + X.list.length + " preguntas", null), h("div", { class: "exam-shell panel" }, h("div", { class: "exam-progress" }, h("span", null, "PREGUNTA " + (X.i + 1) + " DE " + X.list.length), tl), h("div", { class: "progress-track" }, h("i", { style: "width:" + Math.round(((X.i + (X.ans != null ? 1 : 0)) / X.list.length) * 100) + "%" })),
+      h("div", { class: "question-block" }, h("span", { class: "question-type" }, "OPCIÓN MÚLTIPLE · " + (q.dificultad || "").toUpperCase()), h("h2", null, q.pregunta), h("p", null, "Elegí la mejor respuesta."), h("div", { class: "answer-options" }, q.opciones.map((a, i) => h("button", { class: (X.ans === i ? "chosen " : "") + (X.ans != null ? (i === q.correcta ? "right" : i === X.ans ? "wrong" : "") : ""), disabled: X.ans != null, onclick: () => pick(i) }, h("span", null, String.fromCharCode(65 + i)), a))),
+        X.ans != null ? h("div", { class: "exam-expl" }, h("b", null, X.ans === q.correcta ? "✅ ¡Correcto! " : "❌ No era esa. "), q.explicacion) : null,
+        X.ans != null ? bt("btn-primary exam-submit", X.i + 1 >= X.list.length ? "Ver resultado " : "Siguiente ", "rarr", () => { if (X.i + 1 >= X.list.length) { X.done = true; clearInterval(examTimer); } else { X.i++; X.ans = null; } draw(); }) : null)));
+  }
+  if (X && X.done) {
+    const pc = Math.round((100 * X.score) / X.list.length), open = (X.open || []).map((o) => openQ(o, X.doc));
+    return h("div", null, pageHead("TUS RESULTADOS", pc >= 70 ? "¡Buen trabajo!" : "Seguí practicando", "Un vistazo rápido a tu sesión.", null), h("div", { class: "result-card panel" }, h("div", { class: "result-ring" }, h("strong", null, pc + "%"), h("span", null, "Puntaje")), h("h2", null, X.score + " de " + X.list.length + " correctas"), h("p", null, pc >= 70 ? "Muy bien: tu dominio de estos conceptos está subiendo." : "Mirá los conceptos débiles en «Refuerzo inteligente» y volvé a intentar."), h("div", { class: "result-actions" }, bt("btn-secondary", "Volver a exámenes", null, () => { S.exam = null; draw(); }), bt("btn-primary", "Refuerzo inteligente ", "rarr", () => { S.exam = null; go("ref"); }))), open.length ? h("div", { class: "open-qs" }, h("h3", { class: "section-title" }, "Preguntas abiertas con corrección de IA"), open) : null);
+  }
+  const id = S.edoc || (S.st.docs[0] || {}).id;
+  if (!id) return h("div", null, pageHead("PONÉ A PRUEBA LO QUE SABÉS", "Exámenes de práctica", "Convertí tus apuntes en práctica personalizada.", null), card("", h("p", { class: "empty-note" }, "Subí un apunte para generar exámenes.")));
+  let n = "5", dif = "mixta", weak = false;
+  const gen = async (e) => { e.currentTarget.disabled = true; const r = await guard(() => api("/api/quiz", { doc: S.edoc || id, n: Number(n), dificultad: dif, foco: weak ? "debiles" : "" })); if (r) { S.exam = { list: r.preguntas, open: r.abiertas || [], i: 0, score: 0, ans: null, done: false, doc: S.edoc || id, title: (S.st.docs.find((x) => x.id === (S.edoc || id)) || {}).titulo }; } draw(); };
+  const ck = h("input", { type: "checkbox" }); ck.addEventListener("change", (e) => (weak = e.target.checked));
+  return h("div", null, pageHead("PONÉ A PRUEBA LO QUE SABÉS", "Exámenes de práctica", "Convertí tus apuntes en práctica personalizada.", null), h("div", { class: "exam-start-grid" }, h("div", { class: "panel exam-config" }, h("div", { class: "exam-illustration" }, h("div", null, ico("map", 30)), ico("spark", 19)), h("h2", null, "Armá tu examen"), h("p", null, "Las preguntas se generan con Bedrock a partir de tus apuntes."),
+    h("label", null, "Apunte", sel(S.st.docs.map((d) => [d.id, d.titulo]), id, (v) => { S.edoc = v; })), h("label", null, "Dificultad", sel([["mixta", "Mixta"], ["facil", "Fácil"], ["media", "Intermedia"], ["dificil", "Avanzada"]], "mixta", (v) => (dif = v))), h("label", null, "Cantidad de preguntas", sel([["5", "5 preguntas"], ["8", "8 preguntas"], ["10", "10 preguntas"]], "5", (v) => (n = v))),
+    h("label", { class: "check-label" }, ck, " Enfocar en mis conceptos débiles"), h("button", { class: "btn btn-primary full", onclick: gen }, "Generar examen ", ico("spark", 15))),
+    h("div", { class: "exam-benefits" }, benefit("purple", "spark", "Preguntas personalizadas", "Práctica basada en tus documentos y en tu progreso."), benefit("green", "target", "Entendé tus resultados", "Explicaciones y detección de los conceptos que te faltan."), benefit("orange", "ana", "Seguí tu progreso", "Cada respuesta actualiza tu mapa de dominio."))));
+}
+const benefit = (t, ic, h3, p) => h("div", { class: "panel" }, h("div", { class: "benefit-icon " + t }, ico(ic, 18)), h("h3", null, h3), h("p", null, p));
+function openQ(o, doc) {
+  const ta = h("textarea", { class: "open-ta", rows: 3, placeholder: "Escribí tu respuesta con tus palabras…" }), out = h("div");
+  return card("open-q", h("span", { class: "question-type" }, "PREGUNTA ABIERTA"), h("h3", null, o.pregunta), ta, h("div", { class: "open-actions" }, bt("btn-primary", "Corregir con IA", null, async (e) => { if (!ta.value.trim()) return; e.currentTarget.disabled = true; const r = await guard(() => api("/api/grade", { doc, concepto: o.concepto, pregunta: o.pregunta, respuesta_modelo: o.respuesta_modelo, respuesta: ta.value })); e.currentTarget.disabled = false; if (!r) return; out.textContent = ""; add(out, [h("div", { class: "exam-expl" }, h("b", null, "Puntaje: " + r.puntaje + "/10 " + (r.correcta ? "✅" : "🔁")), h("p", null, r.feedback), r.falto && r.falto.length ? h("ul", null, r.falto.map((x) => h("li", null, "Faltó: " + x))) : null)]); await refresh(); })), out);
+}
+
+/* ---------- REFUERZO ---------- */
+function vRef() {
+  const weak = S.st.conceptos.filter((c) => c.estado === "debil" || c.estado === "pendiente").sort((a, b) => (a.estado === "debil" ? 0 : 1) - (b.estado === "debil" ? 0 : 1));
+  const ex = S.ex ? S.ex.ejercicios.map((e) => { const sol = h("div", { class: "exam-expl", style: "display:none" }, "✔ Solución: " + e.solucion), pi = h("div", { class: "hint-line", style: "display:none" }, "💡 Pista: " + e.pista); return card("ex", h("div", { class: "tags" }, h("span", { class: "subject-tag" }, e.concepto), h("span", { class: "subject-tag" }, "Nivel " + e.nivel), h("span", { class: "subject-tag" }, e.tipo)), h("p", { class: "ex-q" }, e.enunciado), h("div", { class: "open-actions" }, bt("btn-secondary", "Pista", null, () => (pi.style.display = "block")), bt("btn-secondary", "Ver solución", null, () => (sol.style.display = "block")), bt("btn-primary", "Lo resolví ✓", null, async (ev) => { ev.currentTarget.disabled = true; await guard(() => api("/api/answer", { doc: (S.st.docs.find((d) => d.titulo === e.doc_title) || S.st.docs[0] || {}).id, concepto: e.concepto, ok: true })); await refresh(); toast("¡Bien! Subió tu dominio de «" + e.concepto + "»."); })), pi, sol); }) : [];
+  return h("div", null, pageHead("DETECTOR DE LAGUNAS", "Refuerzo inteligente", "Ejercicios progresivos para los conceptos que todavía no dominás.", null),
+    card("", h("h3", null, "Tus conceptos a reforzar"), h("p", { class: "muted" }, "StudyMate mide qué conceptos dominás según tus aciertos y errores, y genera ejercicios específicos para los débiles."), weak.length ? weak.slice(0, 8).map((c) => h("div", { class: "mastery-row" }, h("span", null, c.nombre), h("div", { class: "progress-track" }, h("i", { class: TONE[c.estado][0], style: "width:" + Math.round((c.score || 0) * 100) + "%" })), h("b", null, Math.round((c.score || 0) * 100) + "%"), h("small", { class: "mastery-status " + TONE[c.estado][0] }, TONE[c.estado][1]))) : h("p", { class: "empty-note" }, "¡No tenés conceptos débiles! 🎉"),
+      h("div", { style: "margin-top:16px" }, bt("btn-primary", "Generar ejercicios de refuerzo ", "lspark", async (e) => { e.currentTarget.disabled = true; const r = await guard(() => api("/api/reinforce", {})); if (r) S.ex = r; draw(); }))), h("div", { class: "ex-list" }, ex));
+}
+
+/* ---------- 8. PLAN ---------- */
+function vPlan() {
+  const st = S.st, p = st.profile || {}, days = []; for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() + i); days.push(iso(d)); } if (days.indexOf(S.sel) < 0) S.sel = TODAY;
+  const byDay = {}; (st.plan || []).forEach((e) => (byDay[e.fecha] = byDay[e.fecha] || []).push(e)); const evs = byDay[S.sel] || [];
+  const nm = h("input", { class: "cfg", placeholder: "Nombre del examen", value: p.exam_name || "" }), dt = h("input", { class: "cfg", type: "date", value: p.exam_date || "" });
+  const mn = h("select", { class: "cfg" }, ["30", "45", "60", "90", "120"].map((m) => h("option", { value: m, selected: String(p.daily_minutes) === m }, m + " min por día")));
+  const goal = 10, hs = st.stats.horas_semana;
+  const d0 = new Date(), dEnd = new Date(); dEnd.setDate(dEnd.getDate() + 6);
+  return h("div", null, pageHead("ARMÁ UNA RUTINA", "Plan de estudio", "Un plan flexible que se adapta a medida que avanzás.", ["Regenerar calendario", "spark", async () => { const r = await guard(() => api("/api/profile", { exam_name: nm.value, exam_date: dt.value, daily_minutes: mn.value })); if (r) { await refresh(); toast("Plan actualizado"); draw(); } }]),
+    h("div", { class: "planner-layout" }, h("section", { class: "panel calendar-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Esta semana"), h("p", null, d0.getDate() + " de " + MESES[d0.getMonth()] + " — " + dEnd.getDate() + " de " + MESES[dEnd.getMonth()])), h("div", { class: "calendar-controls" }, h("button", { class: "icon-btn" }, ico("chl", 17)), h("button", { class: "icon-btn" }, ico("chr", 17)))),
+      h("div", { class: "week-grid" }, days.map((d) => h("div", { class: "week-day" + (d === S.sel ? " today" : ""), style: "cursor:pointer", onclick: () => { S.sel = d; draw(); } }, h("span", null, dow(d).toUpperCase()), h("b", null, dnum(d)), h("i", { class: byDay[d] ? "active-dot" : "hidden-dot" })))),
+      h("div", { class: "divider" }), h("h3", { class: "section-title" }, "Bloques de estudio del día"),
+      evs.length ? evs.map((e, i) => h("div", { class: "planner-task", style: "cursor:pointer", onclick: () => (e.tipo === "refuerzo" ? go("ref") : e.doc ? openDoc2(e.doc) : go("docs")) }, h("div", { class: "planner-time time-" + (i % 3) }, e.hora), h("div", { class: "planner-task-body" }, h("b", null, e.titulo), h("small", null, (e.tipo === "simulacro" ? "Simulacro" : e.tipo === "refuerzo" ? "Refuerzo" : "Repaso") + " · " + e.min + " min")), h("label", { class: "mini-toggle", onclick: (ev) => ev.stopPropagation() }, h("input", { type: "checkbox", checked: !!S.done["p" + e.fecha + e.hora], onchange: (ev) => { S.done["p" + e.fecha + e.hora] = ev.target.checked; lsset("sm_done", S.done); } }), h("span")))) : h("p", { class: "empty-note" }, "Sin sesiones este día. Cargá la fecha de tu examen y subí al menos un apunte para generar el calendario.")),
+      h("aside", { class: "panel planner-insight" }, h("div", { class: "sparkle-badge" }, ico("spark", 16)), h("h3", null, "Tu meta semanal"), h("strong", null, String(hs).replace(".", ","), h("small", null, " / " + goal + " horas")), h("div", { class: "progress-track" }, h("i", { style: "width:" + Math.min(100, Math.round((hs / goal) * 100)) + "%" })), h("p", null, "Llevás el " + Math.min(100, Math.round((hs / goal) * 100)) + "% de tu meta de la semana."), h("div", { class: "divider" }),
+        h("h4", null, "Sugerencia inteligente"), h("div", { class: "suggestion-box" }, ico("bulb", 17), h("span", null, st.recomendacion || "Subí un apunte y te sugiero qué estudiar primero.")),
+        h("h4", { style: "margin-top:14px" }, "Mi examen"), nm, dt, mn, h("p", { class: "muted small" }, "El plan prioriza los conceptos débiles, intercala repasos y termina con un simulacro."))));
+}
+
+/* ---------- 9. MAPA DE CONOCIMIENTO ---------- */
+function vMap() {
+  const docs = S.st.docs; if (!docs.length) return h("div", null, pageHead("MIRÁ EL PANORAMA", "Mapa de conocimiento", "Explorá cómo se conectan las ideas de tus apuntes.", null), card("", h("p", { class: "empty-note" }, "Subí un apunte para ver su mapa de conceptos.")));
+  const id = S.mapdoc || docs[0].id, d = docs.find((x) => x.id === id) || docs[0], cs = S.st.conceptos.filter((c) => c.doc === d.id), ord = { debil: 0, pendiente: 1, progreso: 2, dominado: 3 }, top = cs.slice().sort((a, b) => ord[a.estado] - ord[b.estado]).slice(0, 4), cls = { dominado: "good", progreso: "progress", debil: "needs", pendiente: "progress" };
+  const pick = sel(docs.map((x) => [x.id, x.titulo]), d.id, (v) => { S.mapdoc = v; draw(); });
+  return h("div", null, pageHead("MIRÁ EL PANORAMA", "Mapa de conocimiento", "Explorá cómo se conectan las ideas de tus apuntes.", ["Reforzar débiles", "target", () => go("ref")]),
+    h("div", { class: "knowledge-layout" }, h("div", { class: "panel knowledge-canvas" }, h("div", { class: "map-toolbar" }, h("span", { class: "subject-tag" }, (d.tema || "APUNTE").toUpperCase()), pick),
+      h("div", { class: "concept-map" }, h("div", { class: "map-node central" }, ico("map", 20), h("b", null, d.titulo.length > 28 ? d.titulo.slice(0, 26) + "…" : d.titulo), h("small", null, "Tema central")), h("div", { class: "map-line line-a" }), h("div", { class: "map-line line-b" }), h("div", { class: "map-line line-c" }),
+        top.map((c, i) => h("div", { class: "map-node node-" + "abcd"[i] }, h("b", null, c.nombre), h("small", null, (c.definicion || "").slice(0, 34) + ((c.definicion || "").length > 34 ? "…" : "")), h("span", { class: "node-status " + cls[c.estado] }, TONE[c.estado][1])))),
+      h("div", { class: "map-legend" }, h("span", null, h("i", { class: "legend-green" }), " Dominado"), h("span", null, h("i", { class: "legend-orange" }), " A practicar"), h("span", null, h("i", { class: "legend-purple" }), " En desarrollo"))),
+      h("aside", { class: "panel map-side" }, h("h3", null, "Resumen de conceptos"), h("p", null, "«" + d.titulo + "» tiene " + cs.length + " conceptos. Los más débiles aparecen primero."), cs.slice().sort((a, b) => ord[a.estado] - ord[b.estado]).map((m) => h("div", { class: "map-concept-row" }, h("span", null, m.nombre), h("b", null, m.score == null ? "–" : Math.round(m.score * 100) + "%"))), bt("btn-secondary full", "Practicar este apunte", null, () => { S.edoc = d.id; go("exam"); }))));
+}
+
+/* ---------- 10. NOTAS ---------- */
+function notesAll() { return lsget("sm_notes", []); }
+function vNotes() {
+  const ns = notesAll(); if (!ns.length) { const n = { id: Date.now(), title: "Mi primera nota", tema: "General", body: "", ts: Date.now() }; ns.push(n); lsset("sm_notes", ns); }
+  const cur = ns.find((n) => n.id === S.nid) || ns[0]; S.nid = cur.id;
+  const save = () => lsset("sm_notes", ns);
+  const title = h("input", { class: "note-title", value: cur.title }), ta = h("textarea", { placeholder: "Escribí tus ideas, dudas y resúmenes…" }); ta.value = cur.body;
+  title.addEventListener("input", (e) => { cur.title = e.target.value; cur.ts = Date.now(); save(); }); ta.addEventListener("input", (e) => { cur.body = e.target.value; cur.ts = Date.now(); save(); });
+  const ask = (pre) => { if (!ta.value.trim()) return toast("Escribí algo en la nota primero"); S.pending = pre + "\n\n" + ta.value.slice(0, 1500); S.scope = "all"; go("chat"); };
+  const q = h("input", { placeholder: "Buscar notas…" }); q.addEventListener("input", (e) => { S.nq = e.target.value; draw(); }); const nq = (S.nq || "").toLowerCase();
+  const hlAll = []; S.st.docs.forEach((d) => lsget("sm_hl_" + d.id, []).forEach((x) => hlAll.push({ d: d.titulo, t: x.t, n: x.n })));
+  return h("div", null, pageHead("TU CUADERNO DIGITAL", "Notas inteligentes", "Capturá ideas, ordená tu pensamiento y convertí notas en herramientas de estudio.", ["Nueva nota", "plus", () => { const n = { id: Date.now(), title: "Nota sin título", tema: "General", body: "", ts: Date.now() }; ns.unshift(n); S.nid = n.id; save(); draw(); }]),
+    h("div", { class: "notes-layout" }, h("aside", { class: "panel notes-list" }, h("div", { class: "notes-search" }, ico("search", 15), q), ns.filter((n) => n.title.toLowerCase().includes(nq)).map((n, i) => h("button", { class: "note-list-item" + (n.id === cur.id ? " selected" : ""), onclick: () => { S.nid = n.id; draw(); } }, h("span", { class: "note-color " + ["purple", "blue", "orange"][i % 3] + "-bg" }), h("span", null, h("b", null, n.title), h("small", null, new Date(n.ts).toLocaleDateString("es-AR"))))),
+      hlAll.length ? h("div", { class: "hl-list" }, h("div", { class: "nav-label" }, "SUBRAYADOS DE MIS APUNTES (" + hlAll.length + ")"), hlAll.slice(0, 6).map((x) => h("div", { class: "hl-item" }, h("small", null, x.d), "“" + x.t.slice(0, 90) + "”", x.n ? h("em", null, "📝 " + x.n) : null))) : null),
+      h("section", { class: "panel note-editor" }, h("div", { class: "note-editor-top" }, h("span", { class: "subject-tag" }, "MI NOTA"), h("div", null, h("button", { class: "icon-btn", onclick: () => { save(); toast("Nota guardada"); } }, ico("chk", 17)), h("button", { class: "icon-btn", onclick: () => { if (ns.length < 2) return toast("Necesitás al menos una nota"); ns.splice(ns.indexOf(cur), 1); save(); S.nid = null; draw(); } }, ico("x", 17)))), title,
+        h("div", { class: "editor-toolbar" }, h("b", null, "B"), h("i", null, "I"), h("u", null, "U"), h("span"), h("button", { onclick: () => ask("Corregí y mejorá esta nota de estudio, y decime qué le falta:") }, ico("spark", 15), " Mejorar con IA"), h("button", { onclick: () => ask("Explicame esta nota con otras palabras y un ejemplo:") }, "Explicámela")), ta,
+        h("div", { class: "note-footer" }, h("span", null, "Se guarda automáticamente en tu navegador"), h("button", { class: "text-btn", onclick: () => ask("Armame 5 preguntas de práctica a partir de esta nota:") }, "Crear preguntas ", ico("arr", 13))))));
+}
+
+/* ---------- 11. ANALÍTICAS ---------- */
+function vAna() {
+  const st = S.st, s = st.stats, cs = st.conceptos, n = (e) => cs.filter((c) => c.estado === e).length, tot = cs.length, acc = s.ok + s.no ? Math.round((s.ok / (s.ok + s.no)) * 100) : 0;
+  const parts = [["Dominados", n("dominado"), "#52ad87"], ["En desarrollo", n("progreso") + n("pendiente"), "#8b83e6"], ["A practicar", n("debil"), "#e7ad60"]]; let acum = 0;
+  const grad = parts.map(([, v, c]) => { const a = acum, b = acum + (v / Math.max(1, tot)) * 360; acum = b; return c + " " + a + "deg " + b + "deg"; }).join(",");
+  const rows = cs.slice().sort((a, b) => (a.score == null ? 2 : a.score) - (b.score == null ? 2 : b.score)).slice(0, 8);
+  return h("div", null, pageHead("TU CAMINO DE APRENDIZAJE", "Analíticas de aprendizaje", "Entendé tu progreso, tus fortalezas y qué mejorar.", null),
+    h("div", { class: "stat-grid analytics-stats" }, stat("target", "Conceptos medidos", String(cs.filter((c) => c.score != null).length), "de " + tot + " detectados", "purple"), stat("ok", "Precisión promedio", acc + "%", s.ok + " aciertos de " + (s.ok + s.no), "green"), stat("clock", "Tiempo de estudio", String(s.horas_semana).replace(".", ",") + " h", "Últimos 7 días", "blue"), stat("tro", "Lecciones completadas", s.lecciones_hechas + "/" + s.lecciones_total, Math.round((100 * s.lecciones_hechas) / Math.max(1, s.lecciones_total)) + "% del total", "orange")),
+    h("div", { class: "dashboard-grid analytics-grid" }, h("section", { class: "panel chart-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Actividad de aprendizaje"), h("p", null, "Tu tiempo de estudio en los últimos 7 días"))), h("div", { class: "chart-wrap" }, areaChart(s.semana, false))),
+      h("section", { class: "panel chart-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Distribución del conocimiento"), h("p", null, "Dominio estimado por concepto"))), h("div", { class: "pie-wrap" }, h("div", { class: "donut", style: "background:conic-gradient(" + (tot ? grad : "#eeedf4 0deg 360deg") + ")" }, h("div", { class: "donut-hole" })), h("div", { class: "pie-center" }, h("b", null, tot), h("small", null, "conceptos"))), h("div", { class: "pie-legend" }, parts.map(([l, v, c]) => h("span", null, h("i", { style: "background:" + c }), l, h("b", null, Math.round((100 * v) / Math.max(1, tot)) + "%")))))),
+    h("section", { class: "panel mastery-panel" }, h("div", { class: "panel-heading" }, h("div", null, h("h3", null, "Dominio por concepto"), h("p", null, "Lo que podés celebrar y lo que conviene repasar"))), rows.map((m) => h("div", { class: "mastery-row" }, h("span", null, m.nombre), h("div", { class: "progress-track" }, h("i", { class: TONE[m.estado][0], style: "width:" + Math.round((m.score || 0) * 100) + "%" })), h("b", null, m.score == null ? "–" : Math.round(m.score * 100) + "%"), h("small", { class: "mastery-status " + TONE[m.estado][0] }, TONE[m.estado][1])))));
+}
+
+/* ---------- bienvenida ---------- */
+function welcome() {
+  const nm = h("input", { class: "pop-input", placeholder: "¿Cómo te llamás?" });
+  const go2 = async () => { await guard(() => api("/api/profile", { name: nm.value.trim() || "Estudiante", emoji: "🥳" })); await refresh(); draw(); };
+  nm.addEventListener("keydown", (e) => e.key === "Enter" && go2());
+  const root = $("#root"); root.textContent = "";
+  root.append(h("div", { class: "app" }, h("div", { class: "modal-backdrop", style: "position:static;min-height:100vh;background:#f7f7fb" }, h("div", { class: "modal" }, h("div", { class: "brand", style: "padding:0 0 14px" }, h("div", { class: "brand-mark" }, ico("cap", 19)), h("span", null, "StudyMate", h("span", { class: "brand-dot" }, "."))), h("h3", null, "¡Bienvenida a StudyMate!"), h("p", { style: "margin:6px 0 16px;color:#89889a;font-size:13px" }, "Subí tus apuntes y los convierto en resúmenes, flashcards, exámenes y un plan que detecta lo que todavía no dominás."), nm, h("div", { class: "modal-actions" }, bt("btn-primary", "Empezar ", "rarr", go2))))));
+}
+
+function draw() {
+  if (!S.st) return;
+  if (!S.st.profile || !S.st.profile.name) return welcome();
+  const f = { dash: vDash, subj: vSubj, docs: vDocs, doc: vDoc, chat: vChat, fla: vFla, exam: vExam, ref: vRef, plan: vPlan, map: vMap, notes: vNotes, ana: vAna }[S.view] || vDash;
+  const keep = S.keepFocus; S.keepFocus = false;
+  const root = $("#root"), y = window.scrollY; root.textContent = "";
+  root.append(shell(f()));
+  if (S.showUp) root.querySelector(".app").append(upModal());
+  if (keep) { const i = root.querySelector(".materials-search input"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+  if (window.HL) window.HL.after();
+  if (S.view !== "doc" && !keep) window.scrollTo(0, y);
+}
+async function boot() { try { await refresh(); draw(); } catch (e) { $("#root").textContent = "No pude conectar con el servidor: " + e.message; } }
+boot();
+
+
+/* ------------------------------------------------------------------ SUBRAYADO + NOTAS + PREGUNTAR A LA IA */
+(function () {
+  const st = document.createElement("style");
+  st.textContent = "mark.hl{background:#ffd27a;color:#2b1a00;border-radius:4px;padding:0 2px;cursor:pointer}mark.hl.n{background:#c9b3ff;color:#1c0f4d}#seltb{position:absolute;z-index:50;background:#1b1340;border:1px solid #6a45e8;border-radius:16px;padding:8px;display:none;gap:6px;flex-wrap:wrap;box-shadow:0 8px 30px #000a;max-width:340px}#seltb input{flex:1 1 100%;background:#2b1d63;border:0;border-radius:10px;padding:8px 10px;color:#fff;font-size:12px;outline:0}";
+  document.head.append(st);
+  const key = () => "sm_hl_" + (S.doc ? S.doc.id : "x");
+  const load = () => { try { return JSON.parse(localStorage.getItem(key()) || "[]"); } catch (e) { return []; } };
+  const save = (a) => { try { localStorage.setItem(key(), JSON.stringify(a)); } catch (e) {} };
+  const tb = h("div", { id: "seltb" }); document.body.append(tb);
+  let sel = "";
+  const hide = () => { tb.style.display = "none"; tb.textContent = ""; };
+  function ask(text, note) {
+    S.pending = "Sobre este fragmento de mis apuntes: «" + text + "». " + (note || "Explicámelo con tus palabras y con un ejemplo.");
+    S.scope = S.doc.id; hide(); go("chat");
+  }
+  function showTb(x, y) {
+    tb.textContent = ""; const inp = h("input", { placeholder: "Escribí tu nota o tu pregunta…" });
+    let mode = "";
+    const row = (m, label, fn) => h("button", { class: "btn sm" + (m === "q" ? " pri" : " ghost"), onmousedown: (e) => e.preventDefault(), onclick: fn }, label);
+    add(tb, [
+      row("h", "🖍 Subrayar", () => { const a = load(); a.push({ t: sel, n: "" }); save(a); hide(); getSelection().removeAllRanges(); draw(); }),
+      row("n", "📝 Nota", () => { inp.style.display = "block"; mode = "n"; inp.placeholder = "Tu nota…"; inp.focus(); }),
+      row("q", "🤖 Preguntar", () => { inp.style.display = "block"; mode = "q"; inp.placeholder = "Tu pregunta (vacío = explicámelo)"; inp.focus(); }),
+      inp]);
+    inp.style.display = "none";
+    inp.addEventListener("keydown", (e) => { if (e.key !== "Enter") return; if (mode === "n") { const a = load(); a.push({ t: sel, n: inp.value.trim() }); save(a); hide(); draw(); } else if (mode === "q") ask(sel, inp.value.trim()); });
+    tb.style.display = "flex"; tb.style.left = Math.max(8, Math.min(x, innerWidth - 350)) + "px"; tb.style.top = y + "px";
+  }
+  document.addEventListener("mouseup", (e) => {
+    if (tb.contains(e.target)) return;
+    setTimeout(() => {
+      const s = getSelection(), t = s.toString().trim();
+      if (S.view === "doc" && t.length > 3 && s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest(".chap")) {
+        sel = t.slice(0, 400); const r = s.getRangeAt(0).getBoundingClientRect(); showTb(r.left + scrollX, r.bottom + scrollY + 8);
+      } else hide();
+    }, 10);
+  });
+  function paint() {
+    const hs = load(); if (!hs.length) return;
+    document.querySelectorAll(".chap p,.chap li").forEach((el) => {
+      hs.forEach((hh) => {
+        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+        while ((n = w.nextNode())) {
+          if (n.parentElement.tagName === "MARK") continue;
+          const i = n.nodeValue.indexOf(hh.t); if (i < 0) continue;
+          const mid = n.splitText(i); mid.splitText(hh.t.length);
+          const m = h("mark", { class: "hl" + (hh.n ? " n" : ""), title: hh.n || "Subrayado" }); mid.parentNode.replaceChild(m, mid); m.append(mid); break;
+        }
+      });
+    });
+  }
+  window.HL = { after() { if (S.view === "doc") paint(); } };
+})();
+
+</script></body></html>
