@@ -4,7 +4,7 @@
 
 Proyecto para la **Hackathon AWS desde cero (Código Facilito × AWS)** · Equipo Individual N170 · Reto 1: Copilotos inteligentes.
 
-🔗 **Demo online:** _(pegar acá la URL que muestra deploy.py)_
+🔗 **Demo online:** https://3m3iaitgvcsg5oeksd3q7oe4pq0ypkvw.lambda-url.us-east-2.on.aws
 🎥 **Video:** _(pegar link)_
 
 ## Funciones
