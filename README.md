@@ -5,7 +5,6 @@
 Proyecto para la **Hackathon AWS desde cero (Código Facilito × AWS)** · Equipo Individual N170 · Reto 1: Copilotos inteligentes.
 
 🔗 **Demo online:** https://3m3iaitgvcsg5oeksd3q7oe4pq0ypkvw.lambda-url.us-east-2.on.aws
-🎥 **Video:** _(pegar link)_
 
 ## Funciones
 - Subida de PDF, DOCX, TXT y fotos del cuaderno (OCR con Textract)
